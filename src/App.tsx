@@ -203,40 +203,23 @@ function JoinWith() {
 function About() {
   return (
     <section id="about" className="py-20">
-      <Container className="grid md:grid-cols-12 gap-12">
+      <Container className="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
         <motion.div {...fadeUp} className="md:col-span-7">
-          <SectionTitle kicker="About me" title="Research with real-world impact" />
-          <div className="space-y-4 text-slate-600 leading-relaxed text-[17px]">
-            {profile.about.map((p, i) => <p key={i}>{p}</p>)}
-          </div>
-          <div className="mt-8 grid grid-cols-3 gap-4">
-            {profile.stats.map((s) => (
-              <div key={s.label} className="rounded-md bg-brand-light/60 p-5 text-center">
-                <p className="text-3xl font-bold text-brand-dark font-heading">{s.value}</p>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">{s.label}</p>
-              </div>
-            ))}
+          <div className="relative w-full aspect-video rounded-md overflow-hidden shadow-lg bg-navy">
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src={`https://www.youtube-nocookie.com/embed/${profile.videoId}?rel=0`}
+              title="Sabbir H Mitul video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </motion.div>
-        <motion.div {...fadeUp} className="md:col-span-5 space-y-6">
-          <div className="rounded-lg border border-slate-200 p-6">
-            <h3 className="flex items-center gap-2 font-semibold text-slate-900 mb-4"><GraduationCap className="w-5 h-5 text-brand" /> Education</h3>
-            <ul className="space-y-4">
-              {education.map((e) => (
-                <li key={e.degree}>
-                  <p className="font-semibold text-slate-800">{e.degree}</p>
-                  <p className="text-sm text-slate-500">{e.school}</p>
-                  {e.note && <p className="text-sm text-slate-500 italic mt-1">{e.note}</p>}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-lg border border-slate-200 p-6">
-            <h3 className="flex items-center gap-2 font-semibold text-slate-900 mb-4"><Users className="w-5 h-5 text-brand" /> Memberships</h3>
-            <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
-              {memberships.map((m) => <li key={m}>{m}</li>)}
-            </ul>
-          </div>
+        <motion.div {...fadeUp} className="md:col-span-5">
+          <SectionTitle kicker="About me" title="Research with real-world impact" />
+          <p className="text-slate-600 leading-relaxed text-[17px]">{profile.goal}</p>
         </motion.div>
       </Container>
     </section>
@@ -324,7 +307,7 @@ function Experience() {
   return (
     <section id="experience" className="py-20 bg-white border-y border-slate-100">
       <Container>
-        <SectionTitle kicker="Experience" title="Where I work and lead" />
+        <SectionTitle kicker="Experience" title="Experience & education" />
         <div className="relative border-l-2 border-brand/30 ml-3 space-y-8">
           {experience.map((e, i) => (
             <motion.div key={e.role + e.org} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.04 }} className="relative pl-8">
@@ -341,6 +324,26 @@ function Experience() {
               </div>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-12 grid md:grid-cols-2 gap-6">
+          <div className="rounded-lg border border-slate-200 p-6 bg-white">
+            <h3 className="flex items-center gap-2 font-semibold text-slate-900 mb-4"><GraduationCap className="w-5 h-5 text-brand" /> Education</h3>
+            <ul className="space-y-4">
+              {education.map((e) => (
+                <li key={e.degree}>
+                  <p className="font-semibold text-slate-800">{e.degree}</p>
+                  <p className="text-sm text-slate-500">{e.school}</p>
+                  {e.note && <p className="text-sm text-slate-500 italic mt-1">{e.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-slate-200 p-6 bg-white">
+            <h3 className="flex items-center gap-2 font-semibold text-slate-900 mb-4"><Users className="w-5 h-5 text-brand" /> Memberships</h3>
+            <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
+              {memberships.map((m) => <li key={m}>{m}</li>)}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>

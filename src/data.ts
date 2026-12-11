@@ -9,7 +9,10 @@ export const profile = {
   photo: '/img/sabbir.webp',
   email: 'sabbirhmitul@gmail.com',
   location: 'Dhaka, Bangladesh',
-  cv: '', // add a link to your CV PDF here, e.g. '/cv/CV-Sabbir.pdf'
+  cv: '',
+  videoId: 'NXdZgvn117g', // YouTube video shown in the About section
+  goal:
+    'My goal is to develop capacity for solving environmental issues for a better economic, green and healthy future. Because of my activities, I attended a National Press Conference as a Youth Leader of Bangladesh.', // add a link to your CV PDF here, e.g. '/cv/CV-Sabbir.pdf'
   about: [
     'I am a Research Assistant in the Fiber & Polymer Division at the Bangladesh Council of Scientific and Industrial Research (BCSIR). I also founded RISY Lab, a youth research team, and co-founded FILTER Bangladesh.',
     'My work connects lab experiments with data. I develop adsorbents and biocomposites from industrial and agricultural waste, assess heavy metal and water quality risks, and build machine learning and GIS models for water quality and PM2.5 exposure.',
