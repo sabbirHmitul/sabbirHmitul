@@ -150,14 +150,15 @@ function JoinWith() {
     <section className="bg-accent overflow-hidden">
       <Container className="grid md:grid-cols-12 items-center gap-8 pt-12 md:pt-0">
         <div className="md:col-span-7 md:py-16">
-          <p className="text-navy text-xl">Join with</p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-navy leading-tight">
-            Research, Innovation Team: <span className="text-white whitespace-nowrap">RISY Lab</span>{' '}
-            <a href={links.risy} target="_blank" rel="noopener noreferrer" className="text-lg sm:text-xl font-semibold underline text-navy hover:text-white align-middle">
-              (Website)
+          <p className="text-white text-xl">Join with</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Research, Innovation Team:{' '}
+            <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[#EC4899] hover:underline underline-offset-4">
+              RISY Lab <ExternalLink className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.5} />
             </a>
           </h2>
-          <p className="mt-8 font-semibold text-navy">Explore my personal:</p>
+          <p className="mt-8 font-semibold text-white">Explore my personal:</p>
           <div className="mt-4 flex gap-3">
             {personal.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.name} title={p.name}
