@@ -9,6 +9,7 @@ export const profile = {
   photo: '/img/sabbir.webp',
   email: 'sabbirhmitul@gmail.com',
   location: 'Dhaka, Bangladesh',
+  whatsapp: '+8801742299472',
   cv: '',
   videoId: 'NXdZgvn117g', // YouTube video shown in the About section
   goal:
