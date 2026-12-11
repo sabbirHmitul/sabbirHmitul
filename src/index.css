@@ -3,10 +3,11 @@
 @theme {
   --font-heading: 'Poppins', sans-serif;
   --font-sans: 'Inter', sans-serif;
-  --color-brand: #00AEEF;
-  --color-brand-dark: #0087BA;
-  --color-brand-light: #E0F6FD;
-  --color-accent: #F59E0B;
+  --color-navy: #002E5C;
+  --color-brand: #0073E6;
+  --color-brand-dark: #005BB8;
+  --color-brand-light: #E8F2FD;
+  --color-accent: #00AEEF;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -14,4 +15,4 @@ h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #FFFFFF; }
-::-webkit-scrollbar-thumb { background: #00AEEF; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #0073E6; border-radius: 4px; }
