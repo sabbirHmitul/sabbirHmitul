@@ -274,6 +274,5 @@ export const skills = [
 // Banner slider. Add your banner images to public/img/banners/ and list them here.
 // Best size: 1920 x 640 px (3:1). Slides change every 5 seconds.
 export const banners = [
-  { src: '/img/banners/banner-1.webp', alt: 'RISY Lab team' },
-  { src: '/img/banners/banner-2.webp', alt: 'Sabbir H Mitul banner' },
+  { src: '/img/banners/banner-1.webp', alt: 'Sabbir H Mitul banner' },
 ];

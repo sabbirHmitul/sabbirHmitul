@@ -30,9 +30,9 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
   <div className={`max-w-6xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const SectionTitle = ({ kicker, title }: { kicker: string; title: string }) => (
+const SectionTitle = ({ kicker, title, kickerClass = 'text-xs' }: { kicker: string; title: string; kickerClass?: string }) => (
   <div className="mb-10">
-    <p className="text-brand-dark font-semibold uppercase tracking-widest text-xs mb-2">{kicker}</p>
+    <p className={`text-brand-dark font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
     <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">{title}</h2>
     <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
   </div>
@@ -167,10 +167,10 @@ function JoinWith() {
   const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
   return (
     <section className="bg-accent overflow-hidden">
-      <Container className="grid md:grid-cols-12 items-center gap-8 pt-12 md:pt-0">
-        <div className="md:col-span-7 md:py-16">
+      <Container className="grid md:grid-cols-12 items-center gap-8 md:gap-12 pt-12 md:pt-0">
+        <div className="md:col-span-7 md:py-14 min-w-0">
           <p className={label}>Join with</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white leading-tight">Research, Innovation Team</h2>
+          <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-white leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
             className="mt-5 inline-flex items-center gap-3 rounded-md bg-[#EC038D] px-5 py-3 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
             <RisyMark />
@@ -189,11 +189,12 @@ function JoinWith() {
             ))}
           </div>
         </div>
-        <div className="md:col-span-5 relative flex justify-center items-end self-end h-[300px] sm:h-[340px]">
-          <svg viewBox="0 0 320 260" className="absolute bottom-6 w-[310px] sm:w-[360px]" aria-hidden="true">
-            <polygon points="225,14 300,236 22,206" fill="#002E5C" stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" />
-          </svg>
-          <img src="/img/sabbir-cutout.webp" alt={profile.name} className="relative h-[92%] w-auto object-contain object-bottom drop-shadow-xl" />
+        <div className="md:col-span-5 pb-12 md:py-14">
+          <a href={links.risy} target="_blank" rel="noopener noreferrer" className="relative block mr-3 mb-3">
+            <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-navy" />
+            <img src="/img/risy-team.webp" alt="RISY Lab research team in the lab" loading="lazy"
+              className="relative w-full aspect-[5/3] object-cover object-center rounded-md border-4 border-white shadow-lg" />
+          </a>
         </div>
       </Container>
     </section>
@@ -218,8 +219,8 @@ function About() {
           </div>
         </motion.div>
         <motion.div {...fadeUp} className="md:col-span-5">
-          <SectionTitle kicker="About me" title="Research with real-world impact" />
-          <p className="text-slate-600 leading-relaxed text-[17px]">{profile.goal}</p>
+          <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" />
+          <p className="text-slate-600 leading-relaxed text-[17px] text-justify">{profile.goal}</p>
         </motion.div>
       </Container>
     </section>
