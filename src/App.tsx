@@ -2,11 +2,11 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Brain, BookOpen, Briefcase, Droplets, ExternalLink, Flame, GraduationCap, Layers,
+  Brain, BookOpen, Briefcase, ChevronLeft, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
   Linkedin, Mail, MapPin, Menu, Mic, Recycle, Twitter, Wind, X, Youtube, Github, Users, FileText,
 } from 'lucide-react';
 import {
-  conferences, education, experience, interests, links, memberships, profile, publications, skills,
+  banners, conferences, education, experience, interests, links, memberships, profile, publications, skills,
 } from './data';
 
 const nav = [
@@ -71,7 +71,7 @@ function Navbar() {
     <header className={`fixed top-0 inset-x-0 z-50 transition-all ${solid ? 'bg-navy shadow-sm' : 'bg-navy'}`}>
       <Container className="flex items-center justify-between h-16">
         <a href="#home" className={`font-heading font-bold text-lg text-white`}>
-          Sabbir<span className="text-accent">.</span>
+          Sabbir H Mitul
         </a>
         <nav className="hidden md:flex items-center gap-7">
           {nav.map((n) => (
@@ -102,47 +102,77 @@ function Navbar() {
   );
 }
 
-function Hero() {
+function Slider() {
+  const [i, setI] = useState(0);
+  const n = banners.length;
+  useEffect(() => {
+    if (n < 2) return;
+    const t = setInterval(() => setI((x) => (x + 1) % n), 5000);
+    return () => clearInterval(t);
+  }, [n, i]);
+  if (!n) return null;
   return (
-    <section id="home" className="relative overflow-hidden bg-navy text-white">
-      <Container className="relative pt-32 pb-20 md:pt-40 md:pb-28 grid md:grid-cols-12 gap-10 items-center">
-        <motion.div className="md:col-span-7" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-          <p className="inline-block text-xs font-semibold uppercase tracking-widest border border-accent text-accent rounded-sm px-4 py-1.5 mb-5">
-            {profile.title}
-          </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-            Hi, I'm <span className="text-accent">{profile.name}</span>
-          </h1>
-          <p className="mt-5 text-lg text-white max-w-xl leading-relaxed">{profile.tagline}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#publications" className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-brand text-white font-semibold hover:bg-brand-dark">
-              <BookOpen className="w-4 h-4" /> View publications
-            </a>
-            {profile.cv ? (
-              <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-white font-semibold hover:bg-white hover:text-navy">
-                <FileText className="w-4 h-4" /> Download CV
-              </a>
-            ) : (
-              <a href="#contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-white font-semibold hover:bg-white hover:text-navy">
-                <Mail className="w-4 h-4" /> Contact me
-              </a>
-            )}
+    <section id="home" className="relative w-full bg-navy overflow-hidden h-[220px] sm:h-auto sm:aspect-[4/1]">
+      {banners.map((b, k) => (
+        <img key={b.src} src={b.src} alt={b.alt} loading={k === 0 ? 'eager' : 'lazy'}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
+      ))}
+      {n > 1 && (
+        <>
+          <button aria-label="Previous slide" onClick={() => setI((i - 1 + n) % n)}
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button aria-label="Next slide" onClick={() => setI((i + 1) % n)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
+            <ChevronRight className="w-5 h-5" />
+          </button>
+          <div className="absolute bottom-3 inset-x-0 flex justify-center gap-2">
+            {banners.map((b, k) => (
+              <button key={b.src} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)}
+                className={`h-2 rounded-sm transition-all ${k === i ? 'w-8 bg-accent' : 'w-2 bg-white/80'}`} />
+            ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {socials.map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}
-                className="w-11 h-11 rounded-sm border border-white/40 flex items-center justify-center hover:bg-accent hover:border-accent transition-all hover:scale-110">
-                {s.icon}
+        </>
+      )}
+    </section>
+  );
+}
+
+function JoinWith() {
+  const personal = [
+    { name: 'Facebook', href: links.facebook, el: <Facebook className="w-6 h-6 text-[#1877F2]" fill="#1877F2" stroke="white" strokeWidth={1.2} /> },
+    { name: 'YouTube', href: links.youtube, el: <Youtube className="w-6 h-6 text-[#FF0000]" /> },
+    { name: 'ResearchGate', href: links.researchgate, el: <span className="font-serif font-bold text-[#00CCBB] text-lg leading-none">R<sup className="text-[10px]">G</sup></span> },
+    { name: 'Google Scholar', href: links.scholar, el: <GraduationCap className="w-6 h-6 text-[#4285F4]" /> },
+  ];
+  return (
+    <section className="bg-accent overflow-hidden">
+      <Container className="grid md:grid-cols-12 items-center gap-8 pt-12 md:pt-0">
+        <div className="md:col-span-7 md:py-16">
+          <p className="text-navy text-xl">Join with</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-navy leading-tight">
+            Research, Innovation Team: <span className="text-white whitespace-nowrap">RISY Lab</span>{' '}
+            <a href={links.risy} target="_blank" rel="noopener noreferrer" className="text-lg sm:text-xl font-semibold underline text-navy hover:text-white align-middle">
+              (Website)
+            </a>
+          </h2>
+          <p className="mt-8 font-semibold text-navy">Explore my personal:</p>
+          <div className="mt-4 flex gap-3">
+            {personal.map((p) => (
+              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.name} title={p.name}
+                className="w-11 h-11 rounded-sm bg-white flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm">
+                {p.el}
               </a>
             ))}
           </div>
-        </motion.div>
-        <motion.div className="md:col-span-5 flex justify-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
-          <div className="relative">
-            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-md bg-accent" />
-            <img src={profile.photo} alt={profile.name} className="relative w-64 sm:w-80 aspect-[4/5] object-cover rounded-md shadow-2xl" />
-          </div>
-        </motion.div>
+        </div>
+        <div className="md:col-span-5 relative flex justify-center items-end self-end h-[300px] sm:h-[340px]">
+          <svg viewBox="0 0 320 260" className="absolute bottom-6 w-[310px] sm:w-[360px]" aria-hidden="true">
+            <polygon points="225,14 300,236 22,206" fill="#002E5C" stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" />
+          </svg>
+          <img src="/img/sabbir-cutout.webp" alt={profile.name} className="relative h-[92%] w-auto object-contain object-bottom drop-shadow-xl" />
+        </div>
       </Container>
     </section>
   );
@@ -348,8 +378,9 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
+      <main className="pt-16">
+        <Slider />
+        <JoinWith />
         <About />
         <Research />
         <Publications />

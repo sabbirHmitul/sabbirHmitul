@@ -267,3 +267,10 @@ export const skills = [
   'AutoCAD',
   'Adobe Illustrator & Photoshop',
 ];
+
+// Banner slider. Add your banner images to public/img/banners/ and list them here.
+// Best size: 1920 x 480 px (4:1). Slides change every 5 seconds.
+export const banners = [
+  { src: '/img/banners/banner-1.webp', alt: 'RISY Lab team' },
+  { src: '/img/banners/banner-2.webp', alt: 'Sabbir H Mitul banner' },
+];
