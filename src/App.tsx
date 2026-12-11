@@ -139,31 +139,52 @@ function Slider() {
   );
 }
 
+// Original brand logos (simple-icons / Bootstrap Icons paths), drawn in white
+const BrandIcon = ({ d, vb = 24 }: { d: string; vb?: number }) => (
+  <svg viewBox={`0 0 ${vb} ${vb}`} className="w-5 h-5" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
+);
+const brand = {
+  linkedin: { vb: 16, d: 'M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z' },
+  facebook: { vb: 24, d: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' },
+  youtube: { vb: 24, d: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z' },
+  scholar: { vb: 24, d: 'M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z' },
+};
+
+const RisyMark = () => (
+  <svg viewBox="0 0 26 24" className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" aria-hidden="true">
+    <polygon points="1,1 25,1 13,12.5" fill="#FFDE59" />
+    <polygon points="13,12.5 23,22.5 3,22.5" fill="none" stroke="#FFFFFF" strokeWidth="2.2" />
+  </svg>
+);
+
 function JoinWith() {
   const personal = [
-    { name: 'Facebook', href: links.facebook, el: <Facebook className="w-6 h-6 text-[#1877F2]" fill="#1877F2" stroke="white" strokeWidth={1.2} /> },
-    { name: 'YouTube', href: links.youtube, el: <Youtube className="w-6 h-6 text-[#FF0000]" /> },
-    { name: 'ResearchGate', href: links.researchgate, el: <span className="font-serif font-bold text-[#00CCBB] text-lg leading-none">R<sup className="text-[10px]">G</sup></span> },
-    { name: 'Google Scholar', href: links.scholar, el: <GraduationCap className="w-6 h-6 text-[#4285F4]" /> },
+    { name: 'LinkedIn', href: links.linkedin, ...brand.linkedin },
+    { name: 'Facebook', href: links.facebook, ...brand.facebook },
+    { name: 'YouTube', href: links.youtube, ...brand.youtube },
+    { name: 'Google Scholar', href: links.scholar, ...brand.scholar },
   ];
+  const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
   return (
     <section className="bg-accent overflow-hidden">
       <Container className="grid md:grid-cols-12 items-center gap-8 pt-12 md:pt-0">
         <div className="md:col-span-7 md:py-16">
-          <p className="text-white text-xl">Join with</p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-white leading-tight">
-            Research, Innovation Team:{' '}
-            <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
-              className="inline-flex items-center gap-2 whitespace-nowrap text-[#EC4899] hover:underline underline-offset-4">
-              RISY Lab <ExternalLink className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.5} />
-            </a>
-          </h2>
-          <p className="mt-8 font-semibold text-white">Explore my personal:</p>
+          <p className={label}>Join with</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white leading-tight">Research, Innovation Team</h2>
+          <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
+            className="mt-5 inline-flex items-center gap-3 rounded-md bg-[#EC038D] px-5 py-3 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
+            <RisyMark />
+            <span className="font-heading font-bold text-2xl sm:text-3xl leading-none">
+              <span className="text-[#FFFEF4]">RISY</span> <span className="text-[#FFDE59]">Lab</span>
+            </span>
+            <ExternalLink className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFEF4]" strokeWidth={2.5} />
+          </a>
+          <p className={`mt-8 ${label}`}>Explore my personal:</p>
           <div className="mt-4 flex gap-3">
             {personal.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.name} title={p.name}
-                className="w-11 h-11 rounded-sm bg-white flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm">
-                {p.el}
+                className="w-11 h-11 rounded-md bg-navy text-white flex items-center justify-center hover:bg-brand hover:-translate-y-0.5 transition-all">
+                <BrandIcon d={p.d} vb={p.vb} />
               </a>
             ))}
           </div>
