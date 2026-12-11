@@ -70,7 +70,7 @@ function Navbar() {
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all ${solid ? 'bg-navy shadow-sm' : 'bg-navy'}`}>
       <Container className="flex items-center justify-between h-16">
-        <a href="#home" className={`font-heading font-bold text-lg text-white`}>
+        <a href="#home" className={`font-heading font-bold text-[21px] text-white`}>
           Sabbir H Mitul
         </a>
         <nav className="hidden md:flex items-center gap-7">
@@ -79,9 +79,6 @@ function Navbar() {
               {n.label}
             </a>
           ))}
-          <a href={`mailto:${profile.email}`} className="text-sm font-semibold px-4 py-2 rounded-sm bg-brand text-white hover:bg-brand-dark">
-            Get in touch
-          </a>
         </nav>
         <button className={`md:hidden text-white`} onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}
