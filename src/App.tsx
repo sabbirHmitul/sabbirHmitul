@@ -30,10 +30,10 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
   <div className={`max-w-6xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const SectionTitle = ({ kicker, title, kickerClass = 'text-xs' }: { kicker: string; title: string; kickerClass?: string }) => (
+const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl' }: { kicker: string; title: string; kickerClass?: string; titleClass?: string }) => (
   <div className="mb-10">
     <p className={`text-brand-dark font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
-    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">{title}</h2>
+    <h2 className={`${titleClass} font-bold text-slate-900`}>{title}</h2>
     <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
   </div>
 );
@@ -174,7 +174,7 @@ function JoinWith() {
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
             className="mt-5 inline-flex items-center gap-3 rounded-md bg-[#EC038D] px-5 py-3 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
             <RisyMark />
-            <span className="font-heading font-bold text-2xl sm:text-3xl leading-none">
+            <span className="font-heading font-bold text-[4.8vw] md:text-[2.7vw] xl:text-[32px] leading-none">
               <span className="text-[#FFFEF4]">RISY</span> <span className="text-[#FFDE59]">Lab</span>
             </span>
             <ExternalLink className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFEF4]" strokeWidth={2.5} />
@@ -244,7 +244,7 @@ function About() {
           <VideoEmbed id={profile.videoId} />
         </motion.div>
         <motion.div {...fadeUp} className="md:col-span-5">
-          <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" />
+          <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
           <p className="text-slate-600 leading-relaxed text-[17px] text-justify">{profile.goal}</p>
         </motion.div>
       </Container>
