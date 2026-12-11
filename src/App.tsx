@@ -6,7 +6,7 @@ import {
   Linkedin, Mail, MapPin, Menu, Mic, Recycle, Twitter, Wind, X, Youtube, Github, Users, FileText,
 } from 'lucide-react';
 import {
-  banners, conferences, education, experience, interests, links, memberships, profile, publications, skills,
+  banners, education, experience, interests, links, memberships, profile, publications,
 } from './data';
 
 const nav = [
@@ -253,7 +253,12 @@ function Research() {
   return (
     <section id="research" className="py-20 bg-white border-y border-slate-100">
       <Container>
-        <SectionTitle kicker="Research interests" title="What I work on" />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
+          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="mb-10 inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
+            Google Scholar <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {interests.map((it, i) => (
             <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.05 }}
@@ -265,14 +270,6 @@ function Research() {
               <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
             </motion.div>
           ))}
-        </div>
-        <div className="mt-12">
-          <h3 className="font-semibold text-slate-900 mb-4">Skills & methods</h3>
-          <div className="flex flex-wrap gap-2">
-            {skills.map((s) => (
-              <span key={s} className="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm text-slate-700">{s}</span>
-            ))}
-          </div>
         </div>
       </Container>
     </section>
@@ -310,17 +307,6 @@ function Publications() {
           ))}
         </div>
 
-        <h3 className="mt-16 mb-6 flex items-center gap-2 text-2xl font-bold text-slate-900"><Mic className="w-6 h-6 text-brand" /> Conference papers</h3>
-        <ol className="space-y-4">
-          {conferences.map((c) => (
-            <li key={c.title} className="rounded-md bg-white p-5 border border-slate-100">
-              <p className="font-medium text-slate-800">
-                {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-dark">{c.title}</a> : c.title}
-              </p>
-              <p className="text-sm text-slate-500 mt-1">{c.venue}, {c.year}</p>
-            </li>
-          ))}
-        </ol>
       </Container>
     </section>
   );
