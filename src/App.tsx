@@ -201,22 +201,47 @@ function JoinWith() {
   );
 }
 
+// Shows the thumbnail first and loads the YouTube player only on click.
+// Faster page load, and no player error box before the visitor presses play.
+function VideoEmbed({ id }: { id: string }) {
+  const [play, setPlay] = useState(false);
+  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+  return (
+    <div>
+      <div className="relative w-full aspect-video rounded-md overflow-hidden shadow-lg bg-navy">
+        {play ? (
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+            title="Sabbir H Mitul on Jamuna TV"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlay(true)} aria-label="Play video" className="group absolute inset-0 w-full h-full">
+            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="Video thumbnail" loading="lazy"
+              className="w-full h-full object-cover" />
+            <span className="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors" />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-14 rounded-xl bg-[#FF0000] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 24 24" className="w-8 h-8 fill-white ml-1" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:underline">
+        Watch on YouTube <ExternalLink className="w-4 h-4" />
+      </a>
+    </div>
+  );
+}
+
 function About() {
   return (
     <section id="about" className="py-20">
       <Container className="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
         <motion.div {...fadeUp} className="md:col-span-7">
-          <div className="relative w-full aspect-video rounded-md overflow-hidden shadow-lg bg-navy">
-            <iframe
-              className="absolute inset-0 w-full h-full"
-              src={`https://www.youtube-nocookie.com/embed/${profile.videoId}?rel=0`}
-              title="Sabbir H Mitul video"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
+          <VideoEmbed id={profile.videoId} />
         </motion.div>
         <motion.div {...fadeUp} className="md:col-span-5">
           <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" />
