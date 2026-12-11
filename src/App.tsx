@@ -32,7 +32,7 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
 
 const SectionTitle = ({ kicker, title }: { kicker: string; title: string }) => (
   <div className="mb-10">
-    <p className="text-brand font-semibold uppercase tracking-widest text-xs mb-2">{kicker}</p>
+    <p className="text-brand-dark font-semibold uppercase tracking-widest text-xs mb-2">{kicker}</p>
     <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">{title}</h2>
     <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
   </div>
@@ -75,7 +75,7 @@ function Navbar() {
         </a>
         <nav className="hidden md:flex items-center gap-7">
           {nav.map((n) => (
-            <a key={n.id} href={`#${n.id}`} className={`text-sm font-medium hover:text-accent transition-colors ${solid ? 'text-slate-700' : 'text-white/90'}`}>
+            <a key={n.id} href={`#${n.id}`} className={`text-sm font-medium hover:text-accent transition-colors ${solid ? 'text-slate-700' : 'text-white'}`}>
               {n.label}
             </a>
           ))}
@@ -104,7 +104,7 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-teal-600 text-white">
+    <section id="home" className="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-sky-400 text-white">
       <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-accent/20 blur-3xl" />
       <Container className="relative pt-32 pb-20 md:pt-40 md:pb-28 grid md:grid-cols-12 gap-10 items-center">
@@ -115,7 +115,7 @@ function Hero() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
             Hi, I'm <span className="text-accent">{profile.name}</span>
           </h1>
-          <p className="mt-5 text-lg text-white/85 max-w-xl leading-relaxed">{profile.tagline}</p>
+          <p className="mt-5 text-lg text-white max-w-xl leading-relaxed">{profile.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#publications" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-slate-900 font-semibold hover:brightness-110">
               <BookOpen className="w-4 h-4" /> View publications
@@ -162,7 +162,7 @@ function About() {
           <div className="mt-8 grid grid-cols-3 gap-4">
             {profile.stats.map((s) => (
               <div key={s.label} className="rounded-2xl bg-brand-light/60 p-5 text-center">
-                <p className="text-3xl font-bold text-brand font-heading">{s.value}</p>
+                <p className="text-3xl font-bold text-brand-dark font-heading">{s.value}</p>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">{s.label}</p>
               </div>
             ))}
@@ -195,7 +195,7 @@ function About() {
 
 function Research() {
   return (
-    <section id="research" className="py-20 bg-slate-50">
+    <section id="research" className="py-20 bg-white border-y border-slate-100">
       <Container>
         <SectionTitle kicker="Research interests" title="What I work on" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -229,7 +229,7 @@ function Publications() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle kicker="Publications" title="Journal articles" />
-          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="mb-10 inline-flex items-center gap-2 text-brand font-semibold hover:underline">
+          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="mb-10 inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
             Google Scholar <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -238,15 +238,15 @@ function Publications() {
             <motion.a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer" {...fadeUp} transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
               className="group flex gap-5 rounded-3xl border border-slate-200 p-5 hover:border-brand hover:shadow-lg transition-all bg-white">
               {p.image && (
-                <img src={p.image} alt="" loading="lazy" className="hidden sm:block w-28 h-28 shrink-0 rounded-2xl object-contain bg-slate-50 border border-slate-100" />
+                <img src={p.image} alt="" loading="lazy" className="hidden sm:block w-28 h-28 shrink-0 rounded-2xl object-contain bg-white border border-slate-100" />
               )}
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   {p.year && <span className="text-xs font-semibold text-slate-500">{p.year}</span>}
                   {p.tag && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent/20 text-amber-700">{p.tag}</span>}
-                  {p.role && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand">{p.role}</span>}
+                  {p.role && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand-dark">{p.role}</span>}
                 </div>
-                <h3 className="font-semibold text-slate-900 leading-snug group-hover:text-brand transition-colors">{p.title}</h3>
+                <h3 className="font-semibold text-slate-900 leading-snug group-hover:text-brand-dark transition-colors">{p.title}</h3>
                 <p className="mt-2 text-sm text-slate-500 italic">{p.venue}</p>
                 {p.doi && <p className="mt-1 text-xs text-slate-400 break-all">DOI: {p.doi}</p>}
               </div>
@@ -257,9 +257,9 @@ function Publications() {
         <h3 className="mt-16 mb-6 flex items-center gap-2 text-2xl font-bold text-slate-900"><Mic className="w-6 h-6 text-brand" /> Conference papers</h3>
         <ol className="space-y-4">
           {conferences.map((c) => (
-            <li key={c.title} className="rounded-2xl bg-slate-50 p-5 border border-slate-100">
+            <li key={c.title} className="rounded-2xl bg-white p-5 border border-slate-100">
               <p className="font-medium text-slate-800">
-                {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand">{c.title}</a> : c.title}
+                {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-dark">{c.title}</a> : c.title}
               </p>
               <p className="text-sm text-slate-500 mt-1">{c.venue}, {c.year}</p>
             </li>
@@ -272,7 +272,7 @@ function Publications() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-20 bg-slate-50">
+    <section id="experience" className="py-20 bg-white border-y border-slate-100">
       <Container>
         <SectionTitle kicker="Experience" title="Where I work and lead" />
         <div className="relative border-l-2 border-brand/30 ml-3 space-y-8">
@@ -284,7 +284,7 @@ function Experience() {
                   <h3 className="font-semibold text-slate-900 flex items-center gap-2"><Briefcase className="w-4 h-4 text-brand" /> {e.role}</h3>
                   {'period' in e && e.period && <span className="text-xs font-medium text-slate-500">{e.period}</span>}
                 </div>
-                <p className="text-brand font-medium text-sm mt-1">
+                <p className="text-brand-dark font-medium text-sm mt-1">
                   {e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{e.org}</a> : e.org}
                 </p>
                 <p className="text-slate-600 text-[15px] mt-2">{e.text}</p>
@@ -304,10 +304,10 @@ function Contact() {
         <div className="rounded-[2rem] bg-gradient-to-br from-brand-dark to-brand text-white p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold">Let's collaborate</h2>
-            <p className="mt-4 text-white/85 leading-relaxed">
+            <p className="mt-4 text-white leading-relaxed">
               I welcome conversations about PhD positions, research assistantships and collaborations in environmental science and engineering.
             </p>
-            <p className="mt-4 text-white/85">
+            <p className="mt-4 text-white">
               See also my research team, <a href={links.risy} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-accent">RISY Lab</a>.
             </p>
           </div>
@@ -338,7 +338,7 @@ function Footer() {
         <p>© {new Date().getFullYear()} {profile.fullName}</p>
         <div className="flex gap-4">
           {socials.slice(0, 4).map((s) => (
-            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">{s.name}</a>
+            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand-dark">{s.name}</a>
           ))}
         </div>
       </Container>
