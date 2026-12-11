@@ -1,0 +1,269 @@
+// All site content lives here. Edit this file to update the website.
+
+export const profile = {
+  name: 'Sabbir H. Mitul',
+  fullName: 'Engr. Md. Sabbir Hosen',
+  title: 'Environmental Researcher | Climate Action Lead',
+  tagline:
+    'I use environmental chemistry, materials science and machine learning to solve water, air and waste problems in Bangladesh.',
+  photo: '/img/sabbir.webp',
+  email: 'sabbirhmitul@gmail.com',
+  location: 'Dhaka, Bangladesh',
+  cv: '', // add a link to your CV PDF here, e.g. '/cv/CV-Sabbir.pdf'
+  about: [
+    'I am a Research Assistant in the Fiber & Polymer Division at the Bangladesh Council of Scientific and Industrial Research (BCSIR). I also founded RISY Lab, a youth research team, and co-founded FILTER Bangladesh.',
+    'My work connects lab experiments with data. I develop adsorbents and biocomposites from industrial and agricultural waste, assess heavy metal and water quality risks, and build machine learning and GIS models for water quality and PM2.5 exposure.',
+    'I am now seeking PhD and research assistant opportunities in environmental engineering, water quality, air pollution and sustainable materials.',
+  ],
+  stats: [
+    { value: '9+', label: 'Publications' },
+    { value: '90+', label: 'Citations' },
+    { value: '5+', label: 'Conference papers' },
+  ],
+};
+
+export const links = {
+  scholar: 'https://scholar.google.com/citations?user=dD2T9xMAAAAJ&hl=en',
+  researchgate: 'https://www.researchgate.net/profile/Engr-Md-Sabbir-Hosen',
+  linkedin: 'https://www.linkedin.com/in/sabbirhmitul/',
+  github: 'https://github.com/sabbirHmitul',
+  youtube: 'https://www.youtube.com/@sabbirhmitul',
+  facebook: 'https://www.facebook.com/sabbirhmitul',
+  twitter: 'https://twitter.com/sabbirHmitul',
+  risy: 'https://risy-lab.vercel.app/',
+};
+
+export const interests = [
+  {
+    title: 'Water Quality & Risk',
+    text: 'Water quality indices, heavy metal contamination and ecological and human health risk assessment in rivers, soil and crops.',
+    icon: 'droplets',
+  },
+  {
+    title: 'Air Pollution & Health',
+    text: 'PM2.5 prediction from satellite and weather data, spatial downscaling and exposure vulnerability mapping for industrial workers.',
+    icon: 'wind',
+  },
+  {
+    title: 'Waste to Value Materials',
+    text: 'Adsorbents, biocomposites and bioplastics made from tannery, agricultural and plastic waste for a circular economy.',
+    icon: 'recycle',
+  },
+  {
+    title: 'Polymers & Recycling',
+    text: 'PVC recovery from waste banners, chitosan based films and hydrogels, and plastic waste policy.',
+    icon: 'layers',
+  },
+  {
+    title: 'Waste to Energy',
+    text: 'Biodiesel from tannery solid waste through transesterification, with process simulation in ASPEN.',
+    icon: 'flame',
+  },
+  {
+    title: 'ML & GIS for Environment',
+    text: 'Random Forest, XGBoost and other models for environmental prediction, plus remote sensing and GIS analysis.',
+    icon: 'brain',
+  },
+];
+
+export type Publication = {
+  title: string;
+  venue: string;
+  year?: number;
+  url: string;
+  doi?: string;
+  role?: string;
+  tag?: string;
+  image?: string;
+};
+
+export const publications: Publication[] = [
+  {
+    title:
+      'Water Quality Index, Pollution, and Ecological Risk Assessment of the Meghna River, Bangladesh: A Machine Learning-Based Predictive Approach',
+    venue: 'Journal of Environmental Chemical Engineering',
+    year: 2026,
+    url: 'https://doi.org/10.1016/j.jece.2026.125777',
+    doi: '10.1016/j.jece.2026.125777',
+    role: 'Second author',
+    tag: 'New',
+    image: '/img/pubs/wqi-machine-learning.webp',
+  },
+  {
+    title:
+      'Tannery shaving dust based charcoal blended adsorbent for efficient heavy metal remediation: an experimental and machine learning approach',
+    venue: 'Case Studies in Chemical and Environmental Engineering',
+    year: 2025,
+    url: 'https://doi.org/10.1016/j.cscee.2025.101256',
+    doi: '10.1016/j.cscee.2025.101256',
+    role: 'First author',
+    tag: 'Q1',
+    image: '/img/pubs/adsorbent-heavy-metal.webp',
+  },
+  {
+    title:
+      'Fabrication of tannic acid-functionalized sugarcane fiber reinforced chitosan based biocomposite sheet: a sustainable antibacterial solution for shoe insoles',
+    venue: 'Bioresource Technology Reports',
+    year: 2025,
+    url: 'https://doi.org/10.1016/j.biteb.2025.102422',
+    doi: '10.1016/j.biteb.2025.102422',
+    role: 'First author',
+    tag: 'Q1',
+    image: '/img/pubs/biocomposite-shoe-insoles.webp',
+  },
+  {
+    title:
+      'Multi-compartmental risk assessment of heavy metal contamination in soil, plants, and wastewater: a model from Industrial Gazipur, Bangladesh',
+    venue: 'Environmental Monitoring and Assessment',
+    year: 2025,
+    url: 'https://doi.org/10.1007/s10661-025-13818-9',
+    doi: '10.1007/s10661-025-13818-9',
+    role: 'Co-author',
+    tag: 'Q2',
+    image: '/img/pubs/heavy-metal-gazipur.webp',
+  },
+  {
+    title: 'Chitosan-Based Antimicrobial Films for Plastic Packaging',
+    venue: 'Cleaner Chemical Engineering',
+    year: 2025,
+    url: 'https://doi.org/10.1016/j.clce.2025.100157',
+    doi: '10.1016/j.clce.2025.100157',
+    role: 'Co-author',
+    image: '/img/pubs/chitosan-antimicrobial-films.webp',
+  },
+  {
+    title: 'Chitosan-Based Hydrogel for Potential Biomedical Applications',
+    venue: 'Dhaka University Journal of Science',
+    year: 2025,
+    url: 'https://doi.org/10.3329/dujs.v73i1.81284',
+    doi: '10.3329/dujs.v73i1.81284',
+    image: '/img/pubs/chitosan-hydrogel.webp',
+  },
+  {
+    title: 'Recovery of polyvinyl chloride from single-use waste banner: a cleaner recycling strategy',
+    venue: 'Bangladesh Journal of Scientific and Industrial Research',
+    url: 'https://doi.org/10.3329/bjsir.v61i2.88247',
+    doi: '10.3329/bjsir.v61i2.88247',
+    role: 'First author',
+    image: '/img/pubs/pvc-waste-banner.webp',
+  },
+  {
+    title:
+      'Sustainable and Eco-Friendly Development of Tannery Solid Waste Based Chitosan/Egg Shell Antibacterial Composite Sheets',
+    venue: 'Sustainable Design and Construction, ICACE 2024 (Springer Nature)',
+    url: 'https://doi.org/10.1007/978-981-95-1630-8_16',
+    doi: '10.1007/978-981-95-1630-8_16',
+    image: '/img/pubs/chitosan-eggshell-composite.webp',
+  },
+  {
+    title: 'Biodegradable and Flexible Composite Sheet from Tannery Solid Wastes',
+    venue: 'Polymer Composites (Wiley)',
+    year: 2023,
+    url: 'https://doi.org/10.1002/pc.27644',
+    doi: '10.1002/pc.27644',
+    image: '/img/pubs/tannery-composite-sheet.webp',
+  },
+];
+
+export const conferences = [
+  {
+    title:
+      'Machine Learning-Based PM2.5 Prediction and Spatial Downscaling for Health-Risk Prioritization in SME Industrial Areas',
+    venue: 'ICChE International Conference, BUET',
+    year: 2026,
+  },
+  {
+    title:
+      'Impact of LULC Changes on Land Surface Temperature (LST) Using Remote Sensing and GIS in Tongi, Bangladesh',
+    venue: 'ICCE International Conference, BUET',
+    year: 2026,
+  },
+  {
+    title: 'Conversion and Characterization of Bio-Diesel from Tannery Solid Waste',
+    venue: 'ICTSE 2024, BUTEX',
+    year: 2024,
+    url: 'https://www.researchgate.net/publication/381096428_Conversion_and_Characterization_of_Bio-Diesel_from_Tannery_Solid_Waste',
+  },
+  {
+    title:
+      'Biodegradable and Antibacterial Chitosan Based Tannic Acid Coated Cellulosic Composite Film for Wound Dressing',
+    venue: 'ICME 2023, BUET',
+    year: 2023,
+    url: 'https://www.researchgate.net/publication/376787503_Biodegradable_and_Antibacterial_Chitosan_Based_Tannic_Acid_Coated_Cellulosic_Composite_Film_for_Wound_Dressing',
+  },
+  {
+    title:
+      'Fabrication and Performance Analysis of Composite from Tannery Solid Waste and Sugarcane Fibre: An Approach for Toxic Dye Removal',
+    venue: 'BCSIR Congress 2023',
+    year: 2023,
+    url: 'https://www.researchgate.net/publication/381162881_Fabrication_and_Performance_Analysis_of_Composite_from_Tannery_Solid_Waste_and_Sugarcane_Fibre_An_Approach_for_Toxic_Dye_Removal',
+  },
+];
+
+export const experience = [
+  {
+    role: 'Research Assistant',
+    org: 'Fiber & Polymer Division, BCSIR',
+    url: 'https://bcsir.gov.bd/',
+    text: 'Polymer recovery, biocomposites and environmental analysis, including PVC recycling from waste banners.',
+  },
+  {
+    role: 'Founder & Research Lead',
+    org: 'RISY Lab',
+    url: 'https://risy-lab.vercel.app/',
+    text: 'Leads a youth research team working on water, air, materials and machine learning projects.',
+  },
+  {
+    role: 'Co-founder',
+    org: 'FILTER Bangladesh',
+    url: 'https://www.filterbangladesh.com/',
+    text: 'Youth innovation work on plastic waste and environmental solutions.',
+  },
+  {
+    role: 'RECP Trainer',
+    org: 'UNIDO',
+    text: 'Resource Efficient and Cleaner Production training. Took part in Bangladesh EPR plastics policy work.',
+  },
+  {
+    role: 'Lab Researcher (Microbiology)',
+    org: 'CARS, University of Dhaka',
+    text: 'Antimicrobial resistance testing, in vivo rat testing and cell cytotoxicity assays in a microbiology lab.',
+  },
+  {
+    role: 'Management Trainee Officer',
+    org: 'Edison Footwear Ltd',
+    period: 'Apr 2022 to Apr 2023',
+    text: 'Footwear production and materials.',
+  },
+];
+
+export const education = [
+  {
+    degree: 'M.Sc. in Environmental Science',
+    school: 'Jahangirnagar University (JU)',
+  },
+  {
+    degree: 'B.Sc. in Engineering',
+    school: 'Khulna University of Engineering & Technology (KUET)',
+    note: 'Thesis: 3D printable ABS buffing dust composite for footwear and foot orthosis',
+  },
+];
+
+export const memberships = [
+  'Young Water Professional, International Water Association (IWA)',
+  'Permanent Member, Bangladesh Red Crescent Society',
+  'Former Vice President, Leather Engineering Association (KUET)',
+];
+
+export const skills = [
+  'Machine learning (Python)',
+  'GIS & remote sensing',
+  'Google Earth Engine',
+  'ASPEN process simulation',
+  'AAS & FTIR analysis',
+  'Adsorption studies',
+  'Biocomposite fabrication',
+  'Risk assessment',
+  'AutoCAD',
+  'Adobe Illustrator & Photoshop',
+];

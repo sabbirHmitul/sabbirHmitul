@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Poppins', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --color-brand: #0F766E;
+  --color-brand-dark: #115E59;
+  --color-brand-light: #CCFBF1;
+  --color-accent: #F59E0B;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #0F766E; border-radius: 4px; }
