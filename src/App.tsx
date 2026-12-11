@@ -70,7 +70,7 @@ function Navbar() {
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all ${solid ? 'bg-navy shadow-sm' : 'bg-navy'}`}>
       <Container className="flex items-center justify-between h-16">
-        <a href="/" title="Reload home page" className="font-heading font-bold text-[21px] text-white">
+        <a href="/" title="Reload home page" className="font-heading font-bold text-[23px] text-white">
           Sabbir H Mitul
         </a>
         <nav className="hidden md:flex items-center gap-7">
