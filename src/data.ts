@@ -63,12 +63,6 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     icon: 'layers',
   },
   {
-    title: 'Waste to Bio-fuel',
-    text: '',
-    skills: ['Tannery waste', 'Hydrothermal liquefaction', 'LCA', 'TA', 'ASPEN process simulation'],
-    icon: 'flame',
-  },
-  {
     title: 'RECP Expert for Plastic Manufacturing Industries',
     text: '',
     skills: ['Process optimization', 'LCA', 'Carbon calculation', 'Energy savings'],
@@ -77,9 +71,13 @@ export const interests: { title: string; text: string; icon: string; skills?: st
 ];
 
 // "Challenges taken" cards
-export const challenges: { title: string; icon: string; url?: string }[] = [
+export const challenges: { title: string; icon: string; url?: string; skills?: string[] }[] = [
   { title: 'Live monitoring of water quality for smart fish farming', icon: 'fish' },
-  { title: 'Tannery waste to biofuel & piloting', icon: 'fuel' },
+  {
+    title: 'Tannery waste to biofuel & piloting',
+    icon: 'fuel',
+    skills: ['Tannery waste', 'Hydrothermal liquefaction', 'LCA', 'TA', 'ASPEN process simulation'],
+  },
   { title: 'Developing RISY Lab as an independent research organization', icon: 'lab', url: 'https://risy-lab.vercel.app/' },
 ];
 

@@ -306,6 +306,20 @@ function About() {
   );
 }
 
+function SkillTags({ skills }: { skills: string[] }) {
+  return (
+    <div className="mt-4">
+      <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
+      <div className="mt-1.5 h-0.5 w-12 bg-accent" />
+      <div className="mt-3 flex flex-wrap gap-2">
+        {skills.map((sk) => (
+          <span key={sk} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[13px] text-slate-700">{sk}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Research() {
   return (
     <section id="research" className="pb-14 bg-white">
@@ -325,15 +339,7 @@ function Research() {
               </div>
               <h3 className="mt-5 text-lg font-semibold text-slate-900">{it.title}</h3>
               {it.skills ? (
-                <div className="mt-4">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
-                  <div className="mt-1.5 h-0.5 w-12 bg-accent" />
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {it.skills.map((sk) => (
-                      <span key={sk} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[13px] text-slate-700">{sk}</span>
-                    ))}
-                  </div>
-                </div>
+                <SkillTags skills={it.skills} />
               ) : (
                 <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
               )}
@@ -361,6 +367,7 @@ function Challenges() {
                   <span className="font-heading text-4xl font-bold text-slate-100">0{i + 1}</span>
                 </div>
                 <h3 className="mt-6 text-lg font-semibold text-slate-900 leading-snug">{c.title}</h3>
+                {c.skills && <SkillTags skills={c.skills} />}
                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-dark">
                   <span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Ongoing
                 </span>
