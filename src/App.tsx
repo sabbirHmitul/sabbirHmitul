@@ -37,8 +37,8 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
   <div className={`max-w-6xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl' }: { kicker: string; title: string; kickerClass?: string; titleClass?: string }) => (
-  <div className="mb-10">
+const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl', className = 'mb-6 md:mb-10' }: { kicker: string; title: string; kickerClass?: string; titleClass?: string; className?: string }) => (
+  <div className={className}>
     <p className={`text-brand-dark font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
     <h2 className={`${titleClass} font-bold text-slate-900`}>{title}</h2>
     <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
@@ -219,7 +219,7 @@ function JoinWith() {
   const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
   return (
     <section className="bg-accent overflow-hidden">
-      <Container className="grid md:grid-cols-12 items-center gap-8 md:gap-12 pt-14 md:pt-0">
+      <Container className="grid md:grid-cols-12 items-center gap-6 md:gap-12 pt-10 md:pt-0">
         <div className="md:col-span-7 md:py-14 min-w-0">
           <p className={label}>Join with</p>
           <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-white leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
@@ -241,7 +241,7 @@ function JoinWith() {
             ))}
           </div>
         </div>
-        <div className="md:col-span-5 pb-14 md:py-14">
+        <div className="md:col-span-5 pb-10 md:py-14">
           <a href={links.risy} target="_blank" rel="noopener noreferrer" className="relative block mr-3 mb-3">
             <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-navy" />
             <img src="/img/risy-team.webp" alt="RISY Lab research team in the lab" loading="lazy"
@@ -286,8 +286,8 @@ function VideoEmbed({ id }: { id: string }) {
 
 function About() {
   return (
-    <section id="about" className="py-14">
-      <Container className="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section id="about" className="py-10 md:py-14">
+      <Container className="grid md:grid-cols-12 gap-6 md:gap-10 lg:gap-14 items-center">
         <motion.div {...fadeUp} className="md:col-span-7">
           <VideoEmbed id={profile.videoId} />
         </motion.div>
@@ -329,11 +329,11 @@ function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
 
 function Research() {
   return (
-    <section id="research" className="pb-14 bg-white">
+    <section id="research" className="pb-10 md:pb-14 bg-white">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
-          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="mb-10 inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-4 mb-6 md:mb-10">
+          <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" className="" />
+          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="self-start md:self-auto inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline leading-none">
             Google Scholar <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -346,7 +346,7 @@ function Research() {
                   <img src={it.image} alt={it.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
                 </div>
               )}
-              <div className={`px-7 pb-7 ${it.image ? 'pt-[18px]' : 'pt-7'}`}>
+              <div className={`px-5 pb-5 sm:px-7 sm:pb-7 ${it.image ? 'pt-4 sm:pt-[18px]' : 'pt-5 sm:pt-7'}`}>
               <h3 className="text-lg font-semibold text-slate-900">{it.title}</h3>
               {it.skills ? (
                 <SkillTags skills={it.skills} icon={iconMap[it.icon]} />
@@ -364,7 +364,7 @@ function Research() {
 
 function Challenges() {
   return (
-    <section id="challenges" className="pb-14">
+    <section id="challenges" className="pb-10 md:pb-14">
       <Container>
         <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
         <div className="grid md:grid-cols-3 gap-6">
@@ -384,7 +384,7 @@ function Challenges() {
                 </span>
               </>
             );
-            const cls = 'group block h-full rounded-lg bg-white p-7 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
+            const cls = 'group block h-full rounded-lg bg-white p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
             return (
               <motion.div key={c.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>{card}</a> : <div className={cls}>{card}</div>}
@@ -399,7 +399,7 @@ function Challenges() {
 
 function Experience() {
   return (
-    <section id="experience" className="pb-14 bg-white">
+    <section id="experience" className="pb-10 md:pb-14 bg-white">
       <Container>
         <SectionTitle kicker="Experience" title="Experience & education" />
         <div className="relative border-l-2 border-brand/30 ml-3 space-y-8">
@@ -419,7 +419,7 @@ function Experience() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-12 grid md:grid-cols-2 gap-6">
+        <div className="mt-6 md:mt-12 grid md:grid-cols-2 gap-6">
           <div className="rounded-lg border border-slate-200 p-6 bg-white">
             <h3 className="flex items-center gap-2 font-semibold text-slate-900 mb-4"><GraduationCap className="w-5 h-5 text-brand" /> Education</h3>
             <ul className="space-y-4">
@@ -456,7 +456,7 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="pb-14">
+    <section id="contact" className="pb-10 md:pb-14">
       <Container>
         <div className="rounded-md bg-navy text-white p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center">
           <div>
