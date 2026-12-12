@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Brain, BookOpen, Briefcase, ChevronLeft, Fish, FlaskConical, Fuel, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
+  Brain, BookOpen, Briefcase, ChevronLeft, Factory, Fish, FlaskConical, Fuel, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
   Linkedin, Mail, Menu, Mic, Recycle, Twitter, Wind, X, Youtube, Github, Users, FileText,
 } from 'lucide-react';
 import {
@@ -30,6 +30,7 @@ const iconMap: Record<string, ReactNode> = {
   layers: <Layers className="w-6 h-6" />,
   flame: <Flame className="w-6 h-6" />,
   brain: <Brain className="w-6 h-6" />,
+  factory: <Factory className="w-6 h-6" />,
 };
 
 const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
@@ -318,7 +319,7 @@ function Research() {
         <div className="grid md:grid-cols-2 gap-6">
           {interests.map((it, i) => (
             <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="group rounded-lg bg-white p-7 border border-slate-200 hover:border-brand hover:shadow-lg transition-all">
+              className={`group rounded-lg bg-white p-7 border border-slate-200 hover:border-brand hover:shadow-lg transition-all ${interests.length % 2 === 1 && i === interests.length - 1 ? 'md:col-span-2' : ''}`}>
               <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
                 {iconMap[it.icon]}
               </div>

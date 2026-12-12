@@ -68,6 +68,12 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     skills: ['Tannery waste', 'Hydrothermal liquefaction', 'LCA', 'TA', 'ASPEN process simulation'],
     icon: 'flame',
   },
+  {
+    title: 'RECP Expert for Plastic Manufacturing Industries',
+    text: '',
+    skills: ['Process optimization', 'LCA', 'Carbon calculation', 'Energy savings'],
+    icon: 'factory',
+  },
 ];
 
 // "Challenges taken" cards
