@@ -139,7 +139,7 @@ function BannerText() {
                     initial={{ y: '100%', rotateX: -80, opacity: 0 }}
                     animate={{ y: '0%', rotateX: 0, opacity: 1 }}
                     exit={{ y: '-100%', rotateX: 80, opacity: 0 }}
-                    transition={{ duration: 1.2, ease: 'easeOut' }}
+                    transition={{ duration: 0.6, ease: 'easeOut' }}
                     className="absolute inset-x-0 top-0 leading-[1.3] origin-bottom">
                     {areas[k]}
                   </motion.p>
