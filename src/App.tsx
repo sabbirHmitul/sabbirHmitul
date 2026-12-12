@@ -346,7 +346,7 @@ function Research() {
                   <img src={it.image} alt={it.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
                 </div>
               )}
-              <div className="p-7">
+              <div className={`px-7 pb-7 ${it.image ? 'pt-[18px]' : 'pt-7'}`}>
               <h3 className="text-lg font-semibold text-slate-900">{it.title}</h3>
               {it.skills ? (
                 <SkillTags skills={it.skills} icon={iconMap[it.icon]} />
