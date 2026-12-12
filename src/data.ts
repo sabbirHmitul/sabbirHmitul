@@ -215,23 +215,26 @@ export const conferences = [
   },
 ];
 
-export const experience = [
+export const experience: { role: string; org: string; url?: string; period?: string; text: string }[] = [
   {
     role: 'Research Assistant',
     org: 'Fiber & Polymer Division, BCSIR',
     url: 'https://bcsir.gov.bd/',
-    text: 'Polymer recovery, biocomposites and environmental analysis, including PVC recycling from waste banners.',
+    period: 'Jun 2024 to present',
+    text: '(SRG-243323) Ministry of Science and Technology, Bangladesh funded project: polymer recovery, PVC recycling from waste banners, water chemistry and analytical equipment.',
   },
   {
     role: 'Founder & Research Lead',
     org: 'RISY Lab',
     url: 'https://risy-lab.vercel.app/',
-    text: 'Leads a youth research team working on water, air, materials and machine learning projects.',
+    period: 'Jan 2023 to present',
+    text: 'Leads the research and innovation team for youth development, building the capacity to create a clean and healthy future.',
   },
   {
     role: 'Co-founder',
     org: 'FILTER Bangladesh',
     url: 'https://www.filterbangladesh.com/',
+    period: 'Dec 2025 to present',
     text: 'Youth innovation work on plastic waste and environmental solutions.',
   },
   {
@@ -240,9 +243,9 @@ export const experience = [
     text: 'Resource Efficient and Cleaner Production training. Took part in Bangladesh EPR plastics policy work.',
   },
   {
-    role: 'Lab Researcher (Microbiology)',
-    org: 'CARS, University of Dhaka',
-    text: 'Antimicrobial resistance testing, in vivo rat testing and cell cytotoxicity assays in a microbiology lab.',
+    role: 'Research Assistant (Laboratory of Environmental Health and Ecotoxicology)',
+    org: 'Department of Environmental Sciences, Jahangirnagar University, Bangladesh',
+    text: 'Water and risk analysis, data modeling, antimicrobial resistance testing and microbiology lab work.',
   },
   {
     role: 'Management Trainee Officer',

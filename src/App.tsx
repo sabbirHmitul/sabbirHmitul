@@ -398,7 +398,7 @@ function Experience() {
               <div className="rounded-md bg-white p-6 border border-slate-200">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold text-slate-900 flex items-center gap-2"><Briefcase className="w-4 h-4 text-brand" /> {e.role}</h3>
-                  {'period' in e && e.period && <span className="text-xs font-medium text-slate-500">{e.period}</span>}
+                  {e.period && <span className="text-xs font-medium text-slate-500">{e.period}</span>}
                 </div>
                 <p className="text-brand-dark font-medium text-sm mt-1">
                   {e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{e.org}</a> : e.org}
