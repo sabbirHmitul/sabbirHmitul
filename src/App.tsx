@@ -364,7 +364,7 @@ function Research() {
 
 function Challenges() {
   return (
-    <section id="challenges" className="py-10 md:py-14">
+    <section id="challenges" className="pt-[35px] pb-10 md:pt-[51px] md:pb-14">
       <Container>
         <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
         <div className="grid md:grid-cols-3 gap-6">
