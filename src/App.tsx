@@ -219,8 +219,8 @@ function JoinWith() {
   const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
   return (
     <section className="bg-accent overflow-hidden">
-      <Container className="grid md:grid-cols-12 items-center gap-6 md:gap-12 pt-10 md:pt-0">
-        <div className="md:col-span-7 md:py-14 min-w-0">
+      <Container className="grid md:grid-cols-12 items-center gap-6 md:gap-12 pt-7 md:pt-0">
+        <div className="md:col-span-7 md:pt-10 md:pb-14 min-w-0">
           <p className={label}>Join with</p>
           <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-white leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
@@ -241,7 +241,7 @@ function JoinWith() {
             ))}
           </div>
         </div>
-        <div className="md:col-span-5 pb-10 md:py-14">
+        <div className="md:col-span-5 pb-10 md:pt-10 md:pb-14">
           <a href={links.risy} target="_blank" rel="noopener noreferrer" className="relative block mr-3 mb-3">
             <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-navy" />
             <img src="/img/risy-team.webp" alt="RISY Lab research team in the lab" loading="lazy"
