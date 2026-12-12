@@ -10,6 +10,12 @@ export const profile = {
   email: 'sabbirhmitul@gmail.com',
   location: 'Dhaka, Bangladesh',
   whatsapp: '+8801742299472',
+  bannerTitle: 'Researcher, Influencer',
+  bannerAreas: [
+    'Environmental Chemistry',
+    'Computational analysis',
+    'Lab to industrial & business implementation',
+  ],
   cv: '',
   videoId: 'NXdZgvn117g', // YouTube video shown in the About section
   goal:
