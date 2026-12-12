@@ -329,7 +329,7 @@ function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
 
 function Research() {
   return (
-    <section id="research" className="py-10 md:py-14 bg-accent">
+    <section id="research" className="py-10 md:py-14 bg-navy">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-4 mb-6 md:mb-10">
           <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" className="" light />
