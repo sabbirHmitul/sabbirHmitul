@@ -239,12 +239,14 @@ export const experience: { role: string; org: string; url?: string; period?: str
   },
   {
     role: 'RECP Trainer',
-    org: 'UNIDO',
+    org: 'Awarded by UNIDO and the Department of Environment (DoE), Bangladesh',
+    period: '2026',
     text: 'Resource Efficient and Cleaner Production training. Took part in Bangladesh EPR plastics policy work.',
   },
   {
     role: 'Research Assistant (Laboratory of Environmental Health and Ecotoxicology)',
     org: 'Department of Environmental Sciences, Jahangirnagar University, Bangladesh',
+    period: 'Jun 2023 to Jun 2024',
     text: 'Water and risk analysis, data modeling, antimicrobial resistance testing and microbiology lab work.',
   },
   {
