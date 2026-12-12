@@ -377,16 +377,18 @@ function Challenges() {
             const card = (
               <>
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
-                    {challengeIcons[c.icon]}
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
+                      {challengeIcons[c.icon]}
+                    </div>
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-dark">
+                      <span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Ongoing
+                    </span>
                   </div>
                   <span className="font-heading text-4xl font-bold text-slate-100">0{i + 1}</span>
                 </div>
                 <h3 className="mt-6 text-lg font-semibold text-slate-900 leading-snug">{c.title}</h3>
                 {c.skills && <SkillTags skills={c.skills} />}
-                <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-dark">
-                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Ongoing
-                </span>
               </>
             );
             const cls = 'group block h-full rounded-lg bg-white p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
