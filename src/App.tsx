@@ -37,10 +37,10 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
   <div className={`max-w-6xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl', className = 'mb-6 md:mb-10', light = false, titleColor = 'text-slate-900' }: { kicker: string; title: string; kickerClass?: string; titleClass?: string; className?: string; light?: boolean; titleColor?: string }) => (
+const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl', className = 'mb-6 md:mb-10', light = false }: { kicker: string; title: string; kickerClass?: string; titleClass?: string; className?: string; light?: boolean }) => (
   <div className={className}>
     <p className={`${light ? 'text-white' : 'text-brand-dark'} font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
-    <h2 className={`${titleClass} font-bold ${light ? 'text-white' : titleColor}`}>{title}</h2>
+    <h2 className={`${titleClass} font-bold ${light ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
     <div className={`mt-4 h-1 w-16 rounded-full ${light ? 'bg-white' : 'bg-accent'}`} />
   </div>
 );
@@ -224,7 +224,7 @@ function JoinWith() {
         <div className="md:col-span-7 md:pt-10 md:pb-14 min-w-0 lg:flex lg:flex-col lg:justify-between">
           <div>
           <p className={label}>Join with</p>
-          <h2 className="mt-3 lg:mt-2 xl:mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-brand leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
+          <h2 className="mt-3 lg:mt-2 xl:mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-slate-900 leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
             className="mt-4 lg:mt-3 xl:mt-4 inline-flex items-center gap-2.5 rounded-md bg-[#EC038D] px-4 py-2.5 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
             <RisyMark />
@@ -239,7 +239,7 @@ function JoinWith() {
           <div className="mt-4 flex gap-3">
             {personal.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.name} title={p.name}
-                className="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center hover:bg-navy hover:-translate-y-0.5 transition-all">
+                className="w-11 h-11 rounded-md bg-navy text-white flex items-center justify-center hover:bg-brand hover:-translate-y-0.5 transition-all">
                 <BrandIcon d={p.d} vb={p.vb} />
               </a>
             ))}
@@ -297,7 +297,7 @@ function About() {
           <VideoEmbed id={profile.videoId} />
         </motion.div>
         <motion.div {...fadeUp} className="xl:col-span-5">
-          <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" titleColor="text-brand" />
+          <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
           <p className="text-slate-600 leading-relaxed text-[17px] text-justify">
             {profile.goal}{' '}
             <a href={`https://www.youtube.com/watch?v=${profile.videoId}`} target="_blank" rel="noopener noreferrer"
