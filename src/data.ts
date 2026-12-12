@@ -74,7 +74,11 @@ export const interests: { title: string; text: string; icon: string; skills?: st
 
 // "Challenges taken" cards
 export const challenges: { title: string; icon: string; url?: string; skills?: string[] }[] = [
-  { title: 'Live monitoring of water quality for smart fish farming', icon: 'fish' },
+  {
+    title: 'Live monitoring of water quality for smart fish farming',
+    icon: 'fish',
+    skills: ['Machine learning', 'Water sensors', 'Agriculture', 'App development', 'UI/UX'],
+  },
   {
     title: 'Tannery waste to biofuel & piloting',
     icon: 'fuel',
