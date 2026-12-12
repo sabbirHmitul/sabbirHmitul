@@ -127,7 +127,7 @@ function BannerText() {
       <Container className="w-full">
         <AnimatePresence>
           {shown && (
-            <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block bg-navy/70 rounded-sm px-4 py-3 sm:px-6 sm:py-5 lg:px-7 lg:py-6 text-white text-left">
               <h1 className="font-heading font-bold text-xl sm:text-[28px] lg:text-[38px] leading-tight whitespace-nowrap">{profile.bannerTitle}</h1>
               <p className="mt-2 sm:mt-4 font-heading font-semibold uppercase tracking-[0.2em] text-[11px] sm:text-sm text-accent">Area</p>
@@ -139,7 +139,7 @@ function BannerText() {
                     initial={{ y: '100%', rotateX: -80, opacity: 0 }}
                     animate={{ y: '0%', rotateX: 0, opacity: 1 }}
                     exit={{ y: '-100%', rotateX: 80, opacity: 0 }}
-                    transition={{ duration: 0.6, ease: 'easeOut' }}
+                    transition={{ duration: 1.2, ease: 'easeOut' }}
                     className="absolute inset-x-0 top-0 leading-[1.3] origin-bottom">
                     {areas[k]}
                   </motion.p>
