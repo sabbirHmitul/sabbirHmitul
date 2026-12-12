@@ -416,7 +416,17 @@ function Experience() {
                 <li key={e.degree}>
                   <p className="font-semibold text-slate-800">{e.degree}</p>
                   <p className="text-sm text-slate-500">{e.school}</p>
-                  {e.note && <p className="text-sm text-slate-500 italic mt-1">{e.note}</p>}
+                  {e.note && (
+                    <p className="text-sm text-slate-500 italic mt-1">
+                      {e.note}{' '}
+                      {e.noteUrl && (
+                        <a href={e.noteUrl} target="_blank" rel="noopener noreferrer"
+                          className="not-italic inline-flex items-center gap-1 font-semibold text-brand-dark underline underline-offset-2 hover:text-brand whitespace-nowrap">
+                          Published <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

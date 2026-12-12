@@ -255,15 +255,18 @@ export const experience: { role: string; org: string; url?: string; period?: str
   },
 ];
 
-export const education = [
+export const education: { degree: string; school: string; note?: string; noteUrl?: string }[] = [
   {
     degree: 'M.Sc. in Environmental Science',
     school: 'Jahangirnagar University (JU)',
+    note: 'Thesis: Fabricating an adsorbent for wastewater treatment (WWT) and machine learning models to predict unknown new samples.',
+    noteUrl: 'https://doi.org/10.1016/j.cscee.2025.101256',
   },
   {
     degree: 'B.Sc. in Engineering',
     school: 'Khulna University of Engineering & Technology (KUET)',
-    note: 'Thesis: 3D printable ABS buffing dust composite for footwear and foot orthosis',
+    note: 'Thesis: Fabricating chitosan based antibacterial biomaterials for footwear applications.',
+    noteUrl: 'https://doi.org/10.1016/j.biteb.2025.102422',
   },
 ];
 
