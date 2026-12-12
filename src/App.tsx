@@ -323,7 +323,19 @@ function Research() {
                 {iconMap[it.icon]}
               </div>
               <h3 className="mt-5 text-lg font-semibold text-slate-900">{it.title}</h3>
-              <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
+              {it.skills ? (
+                <div className="mt-4">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
+                  <div className="mt-1.5 h-0.5 w-12 bg-accent" />
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {it.skills.map((sk) => (
+                      <span key={sk} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[13px] text-slate-700">{sk}</span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
+              )}
             </motion.div>
           ))}
         </div>

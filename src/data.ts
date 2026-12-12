@@ -43,10 +43,11 @@ export const links = {
   risy: 'https://risy-lab.vercel.app/',
 };
 
-export const interests = [
+export const interests: { title: string; text: string; icon: string; skills?: string[] }[] = [
   {
-    title: 'Water Quality & Risk',
-    text: 'Water quality indices, heavy metal contamination and ecological and human health risk assessment in rivers, soil and crops.',
+    title: 'Machine Learning Models for Water Quality Assessment',
+    text: '',
+    skills: ['Regression ML', 'Data analysis', 'Water chemical analysis', 'ICP-MS', 'Paper writing'],
     icon: 'droplets',
   },
   {
