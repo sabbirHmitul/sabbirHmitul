@@ -287,11 +287,11 @@ function VideoEmbed({ id }: { id: string }) {
 function About() {
   return (
     <section id="about" className="py-10 md:py-14">
-      <Container className="grid md:grid-cols-12 gap-6 md:gap-10 lg:gap-14 items-center">
-        <motion.div {...fadeUp} className="md:col-span-7">
+      <Container className="grid xl:grid-cols-12 gap-6 md:gap-8 xl:gap-14 items-center">
+        <motion.div {...fadeUp} className="xl:col-span-7">
           <VideoEmbed id={profile.videoId} />
         </motion.div>
-        <motion.div {...fadeUp} className="md:col-span-5">
+        <motion.div {...fadeUp} className="xl:col-span-5">
           <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
           <p className="text-slate-600 leading-relaxed text-[17px] text-justify">
             {profile.goal}{' '}
