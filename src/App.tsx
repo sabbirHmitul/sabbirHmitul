@@ -203,7 +203,7 @@ const brand = {
 };
 
 const RisyMark = () => (
-  <svg viewBox="0 0 26 24" className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" aria-hidden="true">
+  <svg viewBox="0 0 26 24" className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true">
     <polygon points="1,1 25,1 13,12.5" fill="#FFDE59" />
     <polygon points="13,12.5 23,22.5 3,22.5" fill="none" stroke="#FFFFFF" strokeWidth="2.2" />
   </svg>
@@ -219,19 +219,23 @@ function JoinWith() {
   const label = 'font-heading font-semibold text-navy text-lg sm:text-xl';
   return (
     <section className="bg-white overflow-hidden">
-      <Container className="grid md:grid-cols-12 items-center gap-6 md:gap-12 pt-7 md:pt-0">
-        <div className="md:col-span-7 md:pt-10 md:pb-14 min-w-0">
+      <Container className="grid md:grid-cols-12 items-center lg:items-stretch gap-6 md:gap-12 pt-7 md:pt-0">
+        {/* PC: top of text lines up with top of photo, icons line up with bottom of photo frame */}
+        <div className="md:col-span-7 md:pt-10 md:pb-14 min-w-0 lg:flex lg:flex-col lg:justify-between">
+          <div>
           <p className={label}>Join with</p>
-          <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-slate-900 leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
+          <h2 className="mt-3 lg:mt-2 xl:mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-slate-900 leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
-            className="mt-5 inline-flex items-center gap-3 rounded-md bg-[#EC038D] px-5 py-3 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
+            className="mt-4 lg:mt-3 xl:mt-4 inline-flex items-center gap-2.5 rounded-md bg-[#EC038D] px-4 py-2.5 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
             <RisyMark />
-            <span className="font-heading font-bold text-[4.8vw] md:text-[2.7vw] xl:text-[32px] leading-none">
+            <span className="font-heading font-bold text-[4.2vw] md:text-[2vw] xl:text-[24px] leading-none">
               <span className="text-[#FFFEF4]">RISY</span> <span className="text-[#FFDE59]">Lab</span>
             </span>
-            <ExternalLink className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFEF4]" strokeWidth={2.5} />
+            <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFFEF4]" strokeWidth={2.5} />
           </a>
-          <p className={`mt-8 ${label}`}>Explore my personal:</p>
+          </div>
+          <div>
+          <p className={`mt-6 lg:mt-2 xl:mt-5 ${label}`}>Explore my personal:</p>
           <div className="mt-4 flex gap-3">
             {personal.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.name} title={p.name}
@@ -239,6 +243,7 @@ function JoinWith() {
                 <BrandIcon d={p.d} vb={p.vb} />
               </a>
             ))}
+          </div>
           </div>
         </div>
         <div className="md:col-span-5 pb-10 md:pt-10 md:pb-14">
