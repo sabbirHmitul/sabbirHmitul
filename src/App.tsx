@@ -37,11 +37,11 @@ const Container = ({ children, className = '' }: { children: ReactNode; classNam
   <div className={`max-w-6xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl', className = 'mb-6 md:mb-10' }: { kicker: string; title: string; kickerClass?: string; titleClass?: string; className?: string }) => (
+const SectionTitle = ({ kicker, title, kickerClass = 'text-xs', titleClass = 'text-3xl sm:text-4xl', className = 'mb-6 md:mb-10', light = false }: { kicker: string; title: string; kickerClass?: string; titleClass?: string; className?: string; light?: boolean }) => (
   <div className={className}>
-    <p className={`text-brand-dark font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
-    <h2 className={`${titleClass} font-bold text-slate-900`}>{title}</h2>
-    <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
+    <p className={`${light ? 'text-white' : 'text-brand-dark'} font-semibold uppercase tracking-widest mb-2 ${kickerClass}`}>{kicker}</p>
+    <h2 className={`${titleClass} font-bold ${light ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
+    <div className={`mt-4 h-1 w-16 rounded-full ${light ? 'bg-white' : 'bg-accent'}`} />
   </div>
 );
 
@@ -329,18 +329,18 @@ function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
 
 function Research() {
   return (
-    <section id="research" className="pb-10 md:pb-14 bg-white">
+    <section id="research" className="py-10 md:py-14 bg-accent">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-4 mb-6 md:mb-10">
-          <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" className="" />
-          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="self-start md:self-auto inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline leading-none">
+          <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" className="" light />
+          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="self-start md:self-auto inline-flex items-center gap-2 text-white font-semibold hover:underline leading-none">
             Google Scholar <ExternalLink className="w-4 h-4" />
           </a>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
           {interests.map((it, i) => (
             <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group rounded-lg bg-white overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all ${interests.length % 2 === 1 && i === interests.length - 1 ? 'md:col-span-2' : ''}`}>
+              className={`group rounded-lg bg-white overflow-hidden border border-white hover:shadow-xl transition-all ${interests.length % 2 === 1 && i === interests.length - 1 ? 'md:col-span-2' : ''}`}>
               {it.image && (
                 <div className="aspect-[3/2] overflow-hidden border-b border-slate-100 bg-white">
                   <img src={it.image} alt={it.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
@@ -364,7 +364,7 @@ function Research() {
 
 function Challenges() {
   return (
-    <section id="challenges" className="pb-10 md:pb-14">
+    <section id="challenges" className="py-10 md:py-14">
       <Container>
         <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
         <div className="grid md:grid-cols-3 gap-6">
