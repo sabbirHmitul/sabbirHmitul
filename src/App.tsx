@@ -110,9 +110,9 @@ function BannerText() {
   const areas = profile.bannerAreas;
   const [shown, setShown] = useState(false);
   const [k, setK] = useState(0);
-  // Box appears 3 seconds after the page loads
+  // Box appears 2 seconds after the page loads
   useEffect(() => {
-    const t = setTimeout(() => setShown(true), 3000);
+    const t = setTimeout(() => setShown(true), 2000);
     return () => clearTimeout(t);
   }, []);
   // Area lines flip up every 3 seconds once the box is visible
@@ -126,7 +126,7 @@ function BannerText() {
       <Container className="w-full">
         <AnimatePresence>
           {shown && (
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
+            <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block bg-navy/70 rounded-sm px-4 py-3 sm:px-6 sm:py-5 lg:px-7 lg:py-6 text-white text-left">
               <h1 className="font-heading font-bold text-xl sm:text-[28px] lg:text-[38px] leading-tight whitespace-nowrap">{profile.bannerTitle}</h1>
               <p className="mt-2 sm:mt-4 font-heading font-semibold uppercase tracking-[0.2em] text-[11px] sm:text-sm text-accent">Area</p>
@@ -256,7 +256,6 @@ function JoinWith() {
 // Faster page load, and no player error box before the visitor presses play.
 function VideoEmbed({ id }: { id: string }) {
   const [play, setPlay] = useState(false);
-  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
   return (
     <div>
       <div className="relative w-full aspect-video rounded-md overflow-hidden shadow-lg bg-navy">
@@ -280,9 +279,6 @@ function VideoEmbed({ id }: { id: string }) {
           </button>
         )}
       </div>
-      <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:underline">
-        Watch on YouTube <ExternalLink className="w-4 h-4" />
-      </a>
     </div>
   );
 }
@@ -296,7 +292,13 @@ function About() {
         </motion.div>
         <motion.div {...fadeUp} className="md:col-span-5">
           <SectionTitle kicker="About me" title="Research with real-world impact" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
-          <p className="text-slate-600 leading-relaxed text-[17px] text-justify">{profile.goal}</p>
+          <p className="text-slate-600 leading-relaxed text-[17px] text-justify">
+            {profile.goal}{' '}
+            <a href={`https://www.youtube.com/watch?v=${profile.videoId}`} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-brand-dark underline underline-offset-2 hover:text-brand whitespace-nowrap">
+              Watch on YouTube <ExternalLink className="w-4 h-4" />
+            </a>
+          </p>
         </motion.div>
       </Container>
     </section>
@@ -305,7 +307,7 @@ function About() {
 
 function Research() {
   return (
-    <section id="research" className="py-14 bg-white border-y border-slate-100">
+    <section id="research" className="pb-14 bg-white">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
@@ -332,7 +334,7 @@ function Research() {
 
 function Challenges() {
   return (
-    <section id="challenges" className="py-14">
+    <section id="challenges" className="pb-14">
       <Container>
         <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
         <div className="grid md:grid-cols-3 gap-6">
@@ -366,7 +368,7 @@ function Challenges() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-14 bg-white border-y border-slate-100">
+    <section id="experience" className="pb-14 bg-white">
       <Container>
         <SectionTitle kicker="Experience" title="Experience & education" />
         <div className="relative border-l-2 border-brand/30 ml-3 space-y-8">
@@ -413,7 +415,7 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-14">
+    <section id="contact" className="pb-14">
       <Container>
         <div className="rounded-md bg-navy text-white p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center">
           <div>
@@ -463,6 +465,20 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => {
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a');
+      const href = a?.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      const el = href === '#home' || href === '#' ? document.body : document.getElementById(href.slice(1));
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (href === '#home' || href === '#') window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   return (
     <>
       <Navbar />
