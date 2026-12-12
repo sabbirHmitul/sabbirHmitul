@@ -333,7 +333,13 @@ function Research() {
         <div className="grid md:grid-cols-2 gap-6">
           {interests.map((it, i) => (
             <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group rounded-lg bg-white p-7 border border-slate-200 hover:border-brand hover:shadow-lg transition-all ${interests.length % 2 === 1 && i === interests.length - 1 ? 'md:col-span-2' : ''}`}>
+              className={`group rounded-lg bg-white overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all ${interests.length % 2 === 1 && i === interests.length - 1 ? 'md:col-span-2' : ''}`}>
+              {it.image && (
+                <div className="aspect-[3/2] overflow-hidden border-b border-slate-100 bg-white">
+                  <img src={it.image} alt={it.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                </div>
+              )}
+              <div className="p-7">
               <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
                 {iconMap[it.icon]}
               </div>
@@ -343,6 +349,7 @@ function Research() {
               ) : (
                 <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
               )}
+              </div>
             </motion.div>
           ))}
         </div>

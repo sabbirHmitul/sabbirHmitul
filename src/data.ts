@@ -43,12 +43,14 @@ export const links = {
   risy: 'https://risy-lab.vercel.app/',
 };
 
-export const interests: { title: string; text: string; icon: string; skills?: string[] }[] = [
+// Card pictures: 3:2 shape, upload at 1200 x 800 px into public/img/cards/
+export const interests: { title: string; text: string; icon: string; skills?: string[]; image?: string }[] = [
   {
     title: 'Machine Learning Models for Water Quality Assessment',
     text: '',
     skills: ['Regression ML', 'Data analysis', 'Water chemical analysis', 'ICP-MS', 'Paper writing'],
     icon: 'droplets',
+    image: '/img/cards/ml-water-quality.webp',
   },
   {
     title: 'Waste to Bio-materials',
