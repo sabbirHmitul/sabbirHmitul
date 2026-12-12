@@ -165,7 +165,7 @@ function Slider() {
     <section id="home" className="relative w-full bg-navy overflow-hidden h-[260px] sm:h-auto sm:aspect-[3/1] lg:aspect-auto lg:h-[min(560px,calc(100vh-64px))]">
       {banners.map((b, k) => (
         <img key={b.src} src={b.src} alt={b.alt} loading={k === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 w-full h-full object-cover object-[26%_50%] transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
+          className={`absolute inset-0 w-full h-full object-cover object-[39%_50%] transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
       ))}
       <BannerText />
       {n > 1 && (
