@@ -306,11 +306,18 @@ function About() {
   );
 }
 
-function SkillTags({ skills }: { skills: string[] }) {
+function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
   return (
     <div className="mt-4">
-      <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
-      <div className="mt-1.5 h-0.5 w-12 bg-accent" />
+      <div className="flex items-center gap-2.5">
+        {icon && (
+          <span className="w-8 h-8 shrink-0 rounded-md bg-brand-light text-brand flex items-center justify-center [&>svg]:w-[18px] [&>svg]:h-[18px] group-hover:bg-brand group-hover:text-white transition-colors">
+            {icon}
+          </span>
+        )}
+        <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
+      </div>
+      <div className={`mt-1.5 h-0.5 w-12 bg-accent ${icon ? 'ml-[42px]' : ''}`} />
       <div className="mt-3 flex flex-wrap gap-2">
         {skills.map((sk) => (
           <span key={sk} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[13px] text-slate-700">{sk}</span>
@@ -340,12 +347,9 @@ function Research() {
                 </div>
               )}
               <div className="p-7">
-              <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
-                {iconMap[it.icon]}
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">{it.title}</h3>
+              <h3 className="text-lg font-semibold text-slate-900">{it.title}</h3>
               {it.skills ? (
-                <SkillTags skills={it.skills} />
+                <SkillTags skills={it.skills} icon={iconMap[it.icon]} />
               ) : (
                 <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
               )}
