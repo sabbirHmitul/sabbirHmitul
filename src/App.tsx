@@ -216,13 +216,13 @@ function JoinWith() {
     { name: 'YouTube', href: links.youtube, ...brand.youtube },
     { name: 'Google Scholar', href: links.scholar, ...brand.scholar },
   ];
-  const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
+  const label = 'font-heading font-semibold text-navy text-lg sm:text-xl';
   return (
-    <section className="bg-accent overflow-hidden">
+    <section className="bg-white overflow-hidden">
       <Container className="grid md:grid-cols-12 items-center gap-6 md:gap-12 pt-7 md:pt-0">
         <div className="md:col-span-7 md:pt-10 md:pb-14 min-w-0">
           <p className={label}>Join with</p>
-          <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-white leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
+          <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-slate-900 leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
           <a href={links.risy} target="_blank" rel="noopener noreferrer" title="Visit RISY Lab website"
             className="mt-5 inline-flex items-center gap-3 rounded-md bg-[#EC038D] px-5 py-3 shadow-md hover:brightness-110 hover:-translate-y-0.5 transition-all">
             <RisyMark />
@@ -286,7 +286,7 @@ function VideoEmbed({ id }: { id: string }) {
 
 function About() {
   return (
-    <section id="about" className="py-10 md:py-14">
+    <section id="about" className="pb-10 md:pb-14">
       <Container className="grid xl:grid-cols-12 gap-6 md:gap-8 xl:gap-14 items-center">
         <motion.div {...fadeUp} className="xl:col-span-7">
           <VideoEmbed id={profile.videoId} />
@@ -329,7 +329,7 @@ function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
 
 function Research() {
   return (
-    <section id="research" className="py-10 md:py-14 bg-navy">
+    <section id="research" className="py-10 md:py-14 bg-accent">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-4 mb-6 md:mb-10">
           <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" className="" light />
