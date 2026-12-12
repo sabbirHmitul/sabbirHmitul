@@ -2,20 +2,26 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Brain, BookOpen, Briefcase, ChevronLeft, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
+  Brain, BookOpen, Briefcase, ChevronLeft, Fish, FlaskConical, Fuel, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
   Linkedin, Mail, Menu, Mic, Recycle, Twitter, Wind, X, Youtube, Github, Users, FileText,
 } from 'lucide-react';
 import {
-  banners, education, experience, interests, links, memberships, profile, publications,
+  banners, challenges, education, experience, interests, links, memberships, profile,
 } from './data';
 
 const nav = [
   { id: 'about', label: 'About' },
   { id: 'research', label: 'Research' },
-  { id: 'publications', label: 'Publications' },
+  { id: 'challenges', label: 'Challenges' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
+
+const challengeIcons: Record<string, ReactNode> = {
+  fish: <Fish className="w-6 h-6" />,
+  fuel: <Fuel className="w-6 h-6" />,
+  lab: <FlaskConical className="w-6 h-6" />,
+};
 
 const iconMap: Record<string, ReactNode> = {
   droplets: <Droplets className="w-6 h-6" />,
@@ -276,37 +282,35 @@ function Research() {
   );
 }
 
-function Publications() {
+function Challenges() {
   return (
-    <section id="publications" className="py-20">
+    <section id="challenges" className="py-20">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle kicker="Publications" title="Journal articles" />
-          <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="mb-10 inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
-            Google Scholar <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
-        <div className="grid md:grid-cols-2 gap-6">
-          {publications.map((p, i) => (
-            <motion.a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer" {...fadeUp} transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-              className="group flex gap-5 rounded-lg border border-slate-200 p-5 hover:border-brand hover:shadow-lg transition-all bg-white">
-              {p.image && (
-                <img src={p.image} alt="" loading="lazy" className="hidden sm:block w-28 h-28 shrink-0 rounded-md object-contain bg-white border border-slate-100" />
-              )}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  {p.year && <span className="text-xs font-semibold text-slate-500">{p.year}</span>}
-                  {p.tag && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent/15 text-navy">{p.tag}</span>}
-                  {p.role && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand-dark">{p.role}</span>}
+        <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
+        <div className="grid md:grid-cols-3 gap-6">
+          {challenges.map((c, i) => {
+            const card = (
+              <>
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-md bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
+                    {challengeIcons[c.icon]}
+                  </div>
+                  <span className="font-heading text-4xl font-bold text-slate-100">0{i + 1}</span>
                 </div>
-                <h3 className="font-semibold text-slate-900 leading-snug group-hover:text-brand-dark transition-colors">{p.title}</h3>
-                <p className="mt-2 text-sm text-slate-500 italic">{p.venue}</p>
-                {p.doi && <p className="mt-1 text-xs text-slate-400 break-all">DOI: {p.doi}</p>}
-              </div>
-            </motion.a>
-          ))}
+                <h3 className="mt-6 text-lg font-semibold text-slate-900 leading-snug">{c.title}</h3>
+                <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-dark">
+                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Ongoing
+                </span>
+              </>
+            );
+            const cls = 'group block h-full rounded-lg bg-white p-7 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
+            return (
+              <motion.div key={c.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.08 }}>
+                {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>{card}</a> : <div className={cls}>{card}</div>}
+              </motion.div>
+            );
+          })}
         </div>
-
       </Container>
     </section>
   );
@@ -419,7 +423,7 @@ export default function App() {
         <JoinWith />
         <About />
         <Research />
-        <Publications />
+        <Challenges />
         <Experience />
         <Contact />
       </main>

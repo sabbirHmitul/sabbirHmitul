@@ -70,6 +70,13 @@ export const interests = [
   },
 ];
 
+// "Challenges taken" cards
+export const challenges: { title: string; icon: string; url?: string }[] = [
+  { title: 'Live monitoring of water quality for smart fish farming', icon: 'fish' },
+  { title: 'Tannery waste to biofuel & piloting', icon: 'fuel' },
+  { title: 'Developing RISY Lab as an independent research organization', icon: 'lab', url: 'https://risy-lab.vercel.app/' },
+];
+
 export type Publication = {
   title: string;
   venue: string;
