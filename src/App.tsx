@@ -108,36 +108,45 @@ function Navbar() {
 // Text on top of the banner. The area lines flip up from below every 3 seconds.
 function BannerText() {
   const areas = profile.bannerAreas;
+  const [shown, setShown] = useState(false);
   const [k, setK] = useState(0);
+  // Box appears 3 seconds after the page loads
   useEffect(() => {
+    const t = setTimeout(() => setShown(true), 3000);
+    return () => clearTimeout(t);
+  }, []);
+  // Area lines flip up every 3 seconds once the box is visible
+  useEffect(() => {
+    if (!shown) return;
     const t = setInterval(() => setK((x) => (x + 1) % areas.length), 3000);
     return () => clearInterval(t);
-  }, [areas.length]);
+  }, [shown, areas.length]);
   return (
     <div className="absolute inset-0 z-10 flex items-center pointer-events-none">
       <Container className="w-full">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
-          className="inline-block max-w-[88%] sm:max-w-none bg-navy/70 rounded-sm px-5 py-4 sm:px-7 sm:py-6 lg:px-9 lg:py-8 text-white text-left">
-          <h1 className="font-heading font-bold text-[22px] sm:text-3xl lg:text-[44px] leading-tight sm:whitespace-nowrap">{profile.bannerTitle}</h1>
-          <p className="mt-3 sm:mt-5 font-heading font-semibold uppercase tracking-[0.2em] text-[11px] sm:text-sm text-accent">Area</p>
-          <div className="mt-1.5 h-0.5 w-16 sm:w-24 bg-white" />
-          <div className="relative mt-2 sm:mt-3 h-[2.6em] sm:h-[1.4em] overflow-hidden text-[15px] sm:text-xl lg:text-[26px] sm:whitespace-nowrap font-medium [perspective:600px]">
-            {/* invisible copy of the longest line so the panel is always wide enough */}
-            <span aria-hidden="true" className="invisible block leading-[1.3]">
-              {areas.reduce((x, y) => (y.length > x.length ? y : x), '')}
-            </span>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.p key={k}
-                initial={{ y: '100%', rotateX: -80, opacity: 0 }}
-                animate={{ y: '0%', rotateX: 0, opacity: 1 }}
-                exit={{ y: '-100%', rotateX: 80, opacity: 0 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-                className="absolute inset-x-0 top-0 leading-[1.3] origin-bottom">
-                {areas[k]}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-        </motion.div>
+        <AnimatePresence>
+          {shown && (
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
+              className="inline-block bg-navy/70 rounded-sm px-4 py-3 sm:px-6 sm:py-5 lg:px-7 lg:py-6 text-white text-left">
+              <h1 className="font-heading font-bold text-xl sm:text-[28px] lg:text-[38px] leading-tight whitespace-nowrap">{profile.bannerTitle}</h1>
+              <p className="mt-2 sm:mt-4 font-heading font-semibold uppercase tracking-[0.2em] text-[11px] sm:text-sm text-accent">Area</p>
+              <div className="mt-1.5 h-0.5 w-14 sm:w-20 bg-white" />
+              {/* w-0 min-w-full: the box is only as wide as the title; long areas wrap to 2 lines */}
+              <div className="relative w-0 min-w-full mt-2 sm:mt-3 h-[2.6em] overflow-hidden text-sm sm:text-lg lg:text-[22px] font-medium [perspective:600px]">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.p key={k}
+                    initial={{ y: '100%', rotateX: -80, opacity: 0 }}
+                    animate={{ y: '0%', rotateX: 0, opacity: 1 }}
+                    exit={{ y: '-100%', rotateX: 80, opacity: 0 }}
+                    transition={{ duration: 0.6, ease: 'easeOut' }}
+                    className="absolute inset-x-0 top-0 leading-[1.3] origin-bottom">
+                    {areas[k]}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Container>
     </div>
   );
@@ -156,7 +165,7 @@ function Slider() {
     <section id="home" className="relative w-full bg-navy overflow-hidden h-[260px] sm:h-auto sm:aspect-[3/1] lg:aspect-auto lg:h-[min(560px,calc(100vh-64px))]">
       {banners.map((b, k) => (
         <img key={b.src} src={b.src} alt={b.alt} loading={k === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
+          className={`absolute inset-0 w-full h-full object-cover object-left transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
       ))}
       <BannerText />
       {n > 1 && (
