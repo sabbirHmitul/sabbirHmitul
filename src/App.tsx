@@ -315,7 +315,7 @@ function Research() {
             Google Scholar <ExternalLink className="w-4 h-4" />
           </a>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {interests.map((it, i) => (
             <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.05 }}
               className="group rounded-lg bg-white p-7 border border-slate-200 hover:border-brand hover:shadow-lg transition-all">

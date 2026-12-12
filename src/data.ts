@@ -51,29 +51,22 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     icon: 'droplets',
   },
   {
-    title: 'Air Pollution & Health',
-    text: 'PM2.5 prediction from satellite and weather data, spatial downscaling and exposure vulnerability mapping for industrial workers.',
-    icon: 'wind',
-  },
-  {
-    title: 'Waste to Value Materials',
-    text: 'Adsorbents, biocomposites and bioplastics made from tannery, agricultural and plastic waste for a circular economy.',
+    title: 'Waste to Bio-materials',
+    text: '',
+    skills: ['Polymer synthesis', 'Chemical wet lab', 'Material performance analysis', 'Result interpretation'],
     icon: 'recycle',
   },
   {
     title: 'Polymers & Recycling',
-    text: 'PVC recovery from waste banners, chitosan based films and hydrogels, and plastic waste policy.',
+    text: '',
+    skills: ['Solvent', 'LCA', 'Testing equipment'],
     icon: 'layers',
   },
   {
-    title: 'Waste to Energy',
-    text: 'Biodiesel from tannery solid waste through transesterification, with process simulation in ASPEN.',
+    title: 'Waste to Bio-fuel',
+    text: '',
+    skills: ['Tannery waste', 'Hydrothermal liquefaction', 'LCA', 'TA', 'ASPEN process simulation'],
     icon: 'flame',
-  },
-  {
-    title: 'ML & GIS for Environment',
-    text: 'Random Forest, XGBoost and other models for environmental prediction, plus remote sensing and GIS analysis.',
-    icon: 'brain',
   },
 ];
 
