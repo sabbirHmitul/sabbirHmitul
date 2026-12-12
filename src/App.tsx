@@ -218,7 +218,7 @@ function JoinWith() {
   const label = 'font-heading font-semibold text-white text-lg sm:text-xl';
   return (
     <section className="bg-accent overflow-hidden">
-      <Container className="grid md:grid-cols-12 items-center gap-8 md:gap-12 pt-12 md:pt-0">
+      <Container className="grid md:grid-cols-12 items-center gap-8 md:gap-12 pt-14 md:pt-0">
         <div className="md:col-span-7 md:py-14 min-w-0">
           <p className={label}>Join with</p>
           <h2 className="mt-3 text-[4.8vw] md:text-[2.7vw] xl:text-[32px] font-bold text-white leading-tight whitespace-nowrap">Young Research &amp; Innovation Team</h2>
@@ -240,7 +240,7 @@ function JoinWith() {
             ))}
           </div>
         </div>
-        <div className="md:col-span-5 pb-12 md:py-14">
+        <div className="md:col-span-5 pb-14 md:py-14">
           <a href={links.risy} target="_blank" rel="noopener noreferrer" className="relative block mr-3 mb-3">
             <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-navy" />
             <img src="/img/risy-team.webp" alt="RISY Lab research team in the lab" loading="lazy"
@@ -289,7 +289,7 @@ function VideoEmbed({ id }: { id: string }) {
 
 function About() {
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-14">
       <Container className="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
         <motion.div {...fadeUp} className="md:col-span-7">
           <VideoEmbed id={profile.videoId} />
@@ -305,7 +305,7 @@ function About() {
 
 function Research() {
   return (
-    <section id="research" className="py-20 bg-white border-y border-slate-100">
+    <section id="research" className="py-14 bg-white border-y border-slate-100">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle kicker="Research and achievement" title="What I have done" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
@@ -332,7 +332,7 @@ function Research() {
 
 function Challenges() {
   return (
-    <section id="challenges" className="py-20">
+    <section id="challenges" className="py-14">
       <Container>
         <SectionTitle kicker="Challenges taken" title="What I am doing" kickerClass="text-sm" titleClass="text-[28px] sm:text-[32px]" />
         <div className="grid md:grid-cols-3 gap-6">
@@ -366,7 +366,7 @@ function Challenges() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-20 bg-white border-y border-slate-100">
+    <section id="experience" className="py-14 bg-white border-y border-slate-100">
       <Container>
         <SectionTitle kicker="Experience" title="Experience & education" />
         <div className="relative border-l-2 border-brand/30 ml-3 space-y-8">
@@ -413,7 +413,7 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-14">
       <Container>
         <div className="rounded-md bg-navy text-white p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center">
           <div>
