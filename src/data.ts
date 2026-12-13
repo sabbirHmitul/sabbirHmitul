@@ -57,6 +57,7 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     text: '',
     skills: ['Polymer synthesis', 'Chemical wet lab', 'Material performance analysis', 'Result interpretation'],
     icon: 'recycle',
+    image: '/img/cards/waste-to-biomaterials.webp',
   },
   {
     title: 'Polymers & Recycling',
