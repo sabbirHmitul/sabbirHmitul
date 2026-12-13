@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -153,6 +153,14 @@ function BannerText() {
   );
 }
 
+// tile positions (% of the grid box): 1 = top left, 2 = top right, 3 = bottom left, 4 = bottom right
+const gridTilePos: CSSProperties[] = [
+  { left: '0%', top: '0%', width: '48.5%', height: '48.1%' },
+  { left: '51.5%', top: '3.9%', width: '45.5%', height: '44.2%' },
+  { left: '3%', top: '51.9%', width: '45.5%', height: '44.2%' },
+  { left: '51.5%', top: '51.9%', width: '48.5%', height: '48.1%' },
+];
+
 // 2 x 2 photo grid shown on the right side of the banner
 function BannerGrid({ active }: { active: boolean }) {
   const [shown, setShown] = useState(false);
@@ -168,9 +176,11 @@ function BannerGrid({ active }: { active: boolean }) {
             <motion.div key="grid" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, transition: { duration: 0.5 } }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-2 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-md bg-white/90 shadow-2xl ring-1 ring-black/5 w-[330px] xl:w-[400px]">
+              className="relative w-[330px] xl:w-[400px] aspect-[400/309]">
               {bannerPhotos.map((ph, i) => (
-                <div key={i} className="aspect-[4/3] rounded-sm overflow-hidden border-2 border-white shadow-md bg-brand-light">
+                // photos 1 and 4 reach the outer corners; photos 2 and 3 sit slightly inset
+                <div key={i} style={gridTilePos[i]}
+                  className={`absolute rounded-md overflow-hidden border-[3px] border-white bg-brand-light ${i === 0 || i === 3 ? 'shadow-2xl z-10' : 'shadow-lg'}`}>
                   {ph.src ? (
                     <img src={ph.src} alt={ph.alt} className="w-full h-full object-cover" />
                   ) : (

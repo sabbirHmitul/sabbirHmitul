@@ -314,5 +314,5 @@ export const bannerPhotos: { src: string; alt: string }[] = [
   { src: '/img/banners/grid/photo-1.webp', alt: 'Sabbir H Mitul at the national RECP expert programme' },
   { src: '/img/banners/grid/photo-2.webp', alt: 'UNYSA Bangladesh team' },
   { src: '', alt: 'Photo 3' },
-  { src: '', alt: 'Photo 4' },
+  { src: '/img/banners/grid/photo-4.webp', alt: 'Sabbir H Mitul doing a titration in the chemistry lab' },
 ];
