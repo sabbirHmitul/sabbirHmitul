@@ -305,4 +305,14 @@ export const skills = [
 // Best size: 1920 x 640 px (3:1). Slides change every 5 seconds.
 export const banners = [
   { src: '/img/banners/banner-1.webp', alt: 'Sabbir H Mitul banner' },
+  { src: '/img/banners/banner-2.webp', alt: 'Sabbir H Mitul banner 2' }, // solid colour placeholder, replace with a photo
+];
+
+// 2 x 2 photo grid on the right of the banner (PC and tablet). Leave '' to show a placeholder tile.
+// Best size: 800 x 600 px (4:3). Put files in public/img/banners/grid/
+export const bannerPhotos: { src: string; alt: string }[] = [
+  { src: '', alt: 'Photo 1' },
+  { src: '', alt: 'Photo 2' },
+  { src: '', alt: 'Photo 3' },
+  { src: '', alt: 'Photo 4' },
 ];

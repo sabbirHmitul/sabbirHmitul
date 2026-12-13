@@ -2,11 +2,11 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Brain, BookOpen, Briefcase, ChevronLeft, Factory, Fish, FlaskConical, Fuel, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
+  Brain, BookOpen, Briefcase, Camera, ChevronLeft, Factory, Fish, FlaskConical, Fuel, ChevronRight, Droplets, Facebook, ExternalLink, Flame, GraduationCap, Layers,
   Linkedin, Mail, Menu, Mic, Recycle, Twitter, Wind, X, Youtube, Github, Users, FileText,
 } from 'lucide-react';
 import {
-  banners, challenges, education, experience, interests, links, memberships, profile,
+  bannerPhotos, banners, challenges, education, experience, interests, links, memberships, profile,
 } from './data';
 
 const nav = [
@@ -153,6 +153,41 @@ function BannerText() {
   );
 }
 
+// 2 x 2 photo grid shown on the right side of the banner
+function BannerGrid() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setShown(true), 2000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="hidden lg:flex absolute inset-0 z-10 items-center pointer-events-none">
+      <Container className="w-full flex justify-end">
+        <AnimatePresence>
+          {shown && (
+            <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-2 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-md bg-white/90 shadow-2xl ring-1 ring-black/5 w-[330px] xl:w-[400px]">
+              {bannerPhotos.map((ph, i) => (
+                <div key={i} className="aspect-[4/3] rounded-sm overflow-hidden border-2 border-white shadow-md bg-brand-light">
+                  {ph.src ? (
+                    <img src={ph.src} alt={ph.alt} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-brand/70">
+                      <Camera className="w-6 h-6" />
+                      <span className="text-[11px] font-semibold uppercase tracking-wider">{ph.alt}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </Container>
+    </div>
+  );
+}
+
 function Slider() {
   const [i, setI] = useState(0);
   const n = banners.length;
@@ -169,21 +204,25 @@ function Slider() {
           className={`absolute inset-0 w-full h-full object-cover object-[39%_50%] transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
       ))}
       <BannerText />
+      <BannerGrid />
       {n > 1 && (
         <>
-          <button aria-label="Previous slide" onClick={() => setI((i - 1 + n) % n)}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button aria-label="Next slide" onClick={() => setI((i + 1) % n)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
-            <ChevronRight className="w-5 h-5" />
-          </button>
-          <div className="absolute bottom-3 inset-x-0 flex justify-center gap-2">
-            {banners.map((b, k) => (
-              <button key={b.src} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)}
-                className={`h-2 rounded-sm transition-all ${k === i ? 'w-8 bg-accent' : 'w-2 bg-white/80'}`} />
-            ))}
+          {/* arrows sit with the dots at the bottom so they never cover the text box or photo grid */}
+          <div className="absolute bottom-3 inset-x-0 z-20 flex items-center justify-center gap-3">
+            <button aria-label="Previous slide" onClick={() => setI((i - 1 + n) % n)}
+              className="w-8 h-8 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-2">
+              {banners.map((b, k) => (
+                <button key={b.src} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)}
+                  className={`h-2 rounded-sm transition-all ${k === i ? 'w-8 bg-accent' : 'w-2 bg-white/80'}`} />
+              ))}
+            </div>
+            <button aria-label="Next slide" onClick={() => setI((i + 1) % n)}
+              className="w-8 h-8 rounded-sm bg-navy/70 text-white flex items-center justify-center hover:bg-brand">
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </>
       )}
