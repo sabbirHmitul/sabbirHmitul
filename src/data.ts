@@ -311,8 +311,8 @@ export const banners = [
 // 2 x 2 photo grid on the right of the banner (PC and tablet). Leave '' to show a placeholder tile.
 // Best size: 800 x 600 px (4:3). Put files in public/img/banners/grid/
 export const bannerPhotos: { src: string; alt: string }[] = [
-  { src: '', alt: 'Photo 1' },
-  { src: '', alt: 'Photo 2' },
+  { src: '/img/banners/grid/photo-1.webp', alt: 'Sabbir H Mitul at the national RECP expert programme' },
+  { src: '/img/banners/grid/photo-2.webp', alt: 'UNYSA Bangladesh team' },
   { src: '', alt: 'Photo 3' },
   { src: '', alt: 'Photo 4' },
 ];
