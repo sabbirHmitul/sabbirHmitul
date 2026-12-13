@@ -154,7 +154,7 @@ function BannerText() {
 }
 
 // 2 x 2 photo grid shown on the right side of the banner
-function BannerGrid() {
+function BannerGrid({ active }: { active: boolean }) {
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setShown(true), 2000);
@@ -164,9 +164,10 @@ function BannerGrid() {
     <div className="hidden lg:flex absolute inset-0 z-10 items-center pointer-events-none">
       <Container className="w-full flex justify-end">
         <AnimatePresence>
-          {shown && (
-            <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+          {shown && active && (
+            <motion.div key="grid" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, transition: { duration: 0.5 } }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-2 gap-2.5 lg:gap-3 p-2.5 lg:p-3 rounded-md bg-white/90 shadow-2xl ring-1 ring-black/5 w-[330px] xl:w-[400px]">
               {bannerPhotos.map((ph, i) => (
                 <div key={i} className="aspect-[4/3] rounded-sm overflow-hidden border-2 border-white shadow-md bg-brand-light">
@@ -204,7 +205,8 @@ function Slider() {
           className={`absolute inset-0 w-full h-full object-cover object-[39%_50%] transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
       ))}
       <BannerText />
-      <BannerGrid />
+      {/* photo grid only on the second banner */}
+      <BannerGrid active={i === 1} />
       {n > 1 && (
         <>
           {/* arrows sit with the dots at the bottom so they never cover the text box or photo grid */}
