@@ -44,7 +44,7 @@ export const links = {
 };
 
 // Card pictures: 3:2 shape, upload at 1200 x 800 px into public/img/cards/
-export const interests: { title: string; text: string; icon: string; skills?: string[]; image?: string }[] = [
+export const interests: { title: string; text: string; icon: string; skills?: string[]; image?: string; link?: { label: string; url: string } }[] = [
   {
     title: 'Machine Learning Models for Water Quality Assessment',
     text: '',
@@ -64,6 +64,8 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     text: '',
     skills: ['Process optimization', 'LCA', 'Carbon calculation', 'Energy savings'],
     icon: 'factory',
+    image: '/img/cards/recp-expert.webp',
+    link: { label: 'Department of Environment, Bangladesh report', url: 'https://www.plasticpath.org/page/national-expert-recp.html' },
   },
   {
     title: 'Polymers & Recycling',

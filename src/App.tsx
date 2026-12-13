@@ -353,6 +353,12 @@ function Research() {
               )}
               <div className={`px-5 pb-5 sm:px-7 sm:pb-7 ${it.image ? 'pt-4 sm:pt-[18px]' : 'pt-5 sm:pt-7'}`}>
               <h3 className="text-lg font-semibold text-slate-900">{it.title}</h3>
+              {it.link && (
+                <a href={it.link.url} target="_blank" rel="noopener noreferrer"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark underline underline-offset-2 hover:text-brand">
+                  {it.link.label} <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              )}
               {it.skills ? (
                 <SkillTags skills={it.skills} icon={iconMap[it.icon]} />
               ) : (
