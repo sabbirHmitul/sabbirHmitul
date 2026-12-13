@@ -48,7 +48,7 @@ export const interests: { title: string; text: string; icon: string; skills?: st
   {
     title: 'Machine Learning Models for Water Quality Assessment',
     text: '',
-    skills: ['Regression ML', 'Data analysis', 'Water chemical analysis', 'ICP-MS', 'Paper writing'],
+    skills: ['Regression ML', 'Data analysis', 'Water chemical analysis', 'ICP-MS'],
     icon: 'droplets',
     image: '/img/cards/ml-water-quality.webp',
   },

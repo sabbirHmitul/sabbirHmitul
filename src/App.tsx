@@ -351,7 +351,7 @@ function Research() {
                   <img src={it.image} alt={it.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
                 </div>
               )}
-              <div className={`px-5 pb-5 sm:px-7 sm:pb-7 ${it.image ? 'pt-4 sm:pt-[18px]' : 'pt-5 sm:pt-7'}`}>
+              <div className={`px-5 pb-5 sm:px-6 sm:pb-6 ${it.image ? 'pt-4' : 'pt-5 sm:pt-6'}`}>
               <h3 className="text-lg font-semibold text-slate-900">{it.title}</h3>
               {it.link && (
                 <a href={it.link.url} target="_blank" rel="noopener noreferrer"
@@ -360,7 +360,7 @@ function Research() {
                 </a>
               )}
               {it.skills ? (
-                <SkillTags skills={it.skills} icon={iconMap[it.icon]} />
+                <SkillTags skills={it.skills} icon={iconMap[it.icon]} compact />
               ) : (
                 <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{it.text}</p>
               )}
