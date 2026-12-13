@@ -60,16 +60,17 @@ export const interests: { title: string; text: string; icon: string; skills?: st
     image: '/img/cards/waste-to-biomaterials.webp',
   },
   {
-    title: 'Polymers & Recycling',
-    text: '',
-    skills: ['Solvent', 'LCA', 'Testing equipment'],
-    icon: 'layers',
-  },
-  {
     title: 'RECP Expert for Plastic Manufacturing Industries',
     text: '',
     skills: ['Process optimization', 'LCA', 'Carbon calculation', 'Energy savings'],
     icon: 'factory',
+  },
+  {
+    title: 'Polymers & Recycling',
+    text: '',
+    skills: ['Solvent', 'LCA', 'Testing equipment'],
+    icon: 'layers',
+    image: '/img/cards/polymers-recycling.webp',
   },
 ];
 
