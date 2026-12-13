@@ -311,7 +311,7 @@ function About() {
   );
 }
 
-function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
+function SkillTags({ skills, icon, compact = false }: { skills: string[]; icon?: ReactNode; compact?: boolean }) {
   return (
     <div className="mt-4">
       <div className="flex items-center gap-2.5">
@@ -323,9 +323,9 @@ function SkillTags({ skills, icon }: { skills: string[]; icon?: ReactNode }) {
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Skills &amp; Methods</p>
       </div>
       <div className={`mt-1.5 h-0.5 w-12 bg-accent ${icon ? 'ml-[42px]' : ''}`} />
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className={`mt-3 flex flex-wrap ${compact ? 'gap-1.5' : 'gap-2'}`}>
         {skills.map((sk) => (
-          <span key={sk} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[13px] text-slate-700">{sk}</span>
+          <span key={sk} className={`rounded-full bg-white border border-slate-200 text-slate-700 ${compact ? 'px-2.5 py-1 text-[12.5px]' : 'px-3 py-1.5 text-[13px]'}`}>{sk}</span>
         ))}
       </div>
     </div>
@@ -394,10 +394,10 @@ function Challenges() {
                   <span className="font-heading text-4xl font-bold text-slate-100">0{i + 1}</span>
                 </div>
                 <h3 className="mt-6 text-lg font-semibold text-slate-900 leading-snug">{c.title}</h3>
-                {c.skills && <SkillTags skills={c.skills} />}
+                {c.skills && <SkillTags skills={c.skills} compact />}
               </>
             );
-            const cls = 'group block h-full rounded-lg bg-white p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
+            const cls = 'group block h-full rounded-lg bg-white p-5 sm:p-6 border border-slate-200 border-t-4 border-t-brand hover:shadow-lg transition-all';
             return (
               <motion.div key={c.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>{card}</a> : <div className={cls}>{card}</div>}
