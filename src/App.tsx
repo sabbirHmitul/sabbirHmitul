@@ -155,9 +155,9 @@ function BannerText() {
 
 // tile positions (% of the grid box): 1 = top left, 2 = top right, 3 = bottom left, 4 = bottom right
 const gridTilePos: CSSProperties[] = [
-  { left: '0%', top: '0%', width: '48.5%', height: '48.1%' },
+  { left: '-6%', top: '-7.8%', width: '54.5%', height: '55.9%' },
   { left: '51.5%', top: '3.9%', width: '45.5%', height: '44.2%' },
-  { left: '3%', top: '51.9%', width: '45.5%', height: '44.2%' },
+  { left: '-12.2%', top: '51.9%', width: '60.7%', height: '66.3%' },
   { left: '51.5%', top: '51.9%', width: '48.5%', height: '48.1%' },
 ];
 
