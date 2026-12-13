@@ -157,7 +157,7 @@ function BannerText() {
 const gridTilePos: CSSProperties[] = [
   { left: '-6%', top: '-7.8%', width: '54.5%', height: '55.9%' },
   { left: '51.5%', top: '3.9%', width: '45.5%', height: '44.2%' },
-  { left: '-9%', top: '51.9%', width: '57.5%', height: '76.7%' },
+  { left: '-20.25%', top: '51.9%', width: '68.75%', height: '59.9%' },
   { left: '51.5%', top: '51.9%', width: '48.5%', height: '48.1%' },
 ];
 
